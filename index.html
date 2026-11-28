@@ -628,6 +628,38 @@ footer{border-top:1px solid rgba(255,255,255,.08);background:rgba(5,8,13,.55)}
  .service-card{padding:22px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* Clear, professional typography */
+html{font-size:16px;text-rendering:optimizeLegibility}
+body{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;font-size:16px;line-height:1.7;color:#f3f6fa;letter-spacing:.005em}
+p{font-size:1rem;line-height:1.85;color:#c8d2df;max-width:72ch}
+h1,h2,h3,h4{font-family:Inter,"Segoe UI",Roboto,Arial,sans-serif;color:#f7f9fc;font-weight:750;line-height:1.2;letter-spacing:-.035em;text-wrap:balance}
+h2{font-size:clamp(2rem,4vw,3.25rem);line-height:1.16}
+h3{font-size:clamp(1.12rem,2vw,1.35rem);line-height:1.35}
+.section-title{line-height:1.16;letter-spacing:-.045em;margin-bottom:clamp(28px,4vw,48px)}
+.hero-copy h1{line-height:1.08;letter-spacing:-.045em;text-wrap:pretty}
+.hero-copy p{font-size:1.04rem;line-height:1.9;color:#d0d9e4}
+.about-copy p,.mission-copy p{font-size:1.02rem;line-height:1.92;color:#d0d9e4;margin:0 0 1.15em}
+.service-card p,.project-copy p{font-size:.98rem;line-height:1.8;color:#cbd5e1}
+.navlinks a{font-weight:650;letter-spacing:0;font-size:.94rem}
+.btn,.project-link{font-weight:700;font-size:.97rem;line-height:1.4}
+.availability,.hello{line-height:1.55;font-weight:600}
+.project-meta{font-size:.78rem;font-weight:750;line-height:1.6;letter-spacing:.08em}
+.skill-item,.skill-name,.skill-label{font-size:1rem;font-weight:650;line-height:1.5}
+.contact-card label,.form-label{display:block;font-size:.95rem;font-weight:700;color:#e7edf5;line-height:1.5;margin-bottom:8px}
+input,textarea,select{font:inherit;font-size:1rem;line-height:1.6}
+input::placeholder,textarea::placeholder{color:#9eacbd;opacity:1}
+footer{font-size:.9rem;line-height:1.7;color:#b7c3d2}
+@media(max-width:700px){
+ body{font-size:16px;line-height:1.75}
+ p{font-size:1rem;line-height:1.85}
+ h2{font-size:clamp(1.9rem,8vw,2.6rem)}
+ .hero-copy p{font-size:1rem;line-height:1.85}
+ .about-copy p,.mission-copy p{font-size:1rem;line-height:1.85}
+ .service-card p,.project-copy p{font-size:.98rem;line-height:1.8}
+ .section-title{margin-bottom:30px}
+ .project-meta{font-size:.76rem}
+}
 </style>
 </head>
 <body>
