@@ -508,6 +508,26 @@
     .brand.profile-logo:hover img{transform:scale(1.06);box-shadow:0 0 0 4px rgba(139,92,246,.2),0 0 24px rgba(139,92,246,.35)}
     .brand.profile-logo span{color:#fff}
     @media(max-width:620px){.brand.profile-logo{gap:8px;font-size:1.05rem}.brand.profile-logo img{width:38px;height:38px;flex-basis:38px}}
+    
+    /* Final responsive skill-card sizing: readable icons and labels on every screen */
+    #skills .skills-viewport{width:100%;max-width:100%;overflow:hidden;padding:12px 4px 28px!important}
+    #skills .skills-set{align-items:stretch;gap:18px!important}
+    #skills .skill{flex:0 0 176px!important;width:176px!important;min-width:176px!important;max-width:176px!important;min-height:190px!important;height:auto;padding:20px 12px!important;gap:14px!important;border-radius:18px!important}
+    #skills .skill-icon{width:72px!important;height:72px!important;flex:0 0 72px!important;border-radius:16px!important}
+    #skills .skill-icon img{width:100%!important;height:100%!important;object-fit:contain!important}
+    #skills .skill strong{font-size:1.05rem!important;line-height:1.35!important;overflow-wrap:anywhere}
+    @media(max-width:620px){
+      #skills .skills-set{gap:14px!important}
+      #skills .skill{flex-basis:150px!important;width:150px!important;min-width:150px!important;max-width:150px!important;min-height:164px!important;padding:17px 10px!important;gap:12px!important;border-radius:16px!important}
+      #skills .skill-icon{width:60px!important;height:60px!important;flex-basis:60px!important;border-radius:14px!important}
+      #skills .skill strong{font-size:1rem!important;line-height:1.35!important}
+    }
+    @media(max-width:360px){
+      #skills .skill{flex-basis:136px!important;width:136px!important;min-width:136px!important;max-width:136px!important;min-height:154px!important;padding:15px 8px!important}
+      #skills .skill-icon{width:54px!important;height:54px!important;flex-basis:54px!important}
+      #skills .skill strong{font-size:.95rem!important}
+    }
+    @media(prefers-reduced-motion:reduce){#skills .skills-track{animation:none!important}}
     </style>
 </head>
 <body>
