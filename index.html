@@ -936,7 +936,7 @@
    const raw=node.nodeValue,trim=raw.trim();if(!trim)return;
    if(!node.__portfolioEN)node.__portfolioEN=trim;
    const original=node.__portfolioEN,translated=lang==='am'?(translations[original]??original):original;
-   if(translated!==trim){const lead=raw.match(/^\\s*/)[0],trail=raw.match(/\\s*$/)[0];node.nodeValue=lead+translated+trail;}
+   if(translated!==trim){const lead=raw.match(/^\s*/)[0],trail=raw.match(/\s*$/)[0];node.nodeValue=lead+translated+trail;}
  }
  function apply(next){
    lang=next==='am'?'am':'en';document.documentElement.lang=lang;document.documentElement.dir='ltr';
