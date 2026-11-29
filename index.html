@@ -1031,7 +1031,7 @@ footer{background:#080f1f!important;border-top-color:rgba(148,173,218,.16)!impor
       try{
         const {data,error}=await ownerSupabase.from('portfolio_settings').select('settings').eq('id','main').maybeSingle();
         if(error)throw error;
-        adminOriginalSettings=data?.settings||adminDefaults;fillAdmin(adminOriginalSettings);
+        adminOriginalSettings=data?.settings||adminDefaults;if(Array.isArray(adminOriginalSettings.skills)){const skills=[...adminOriginalSettings.skills];['React','MongoDB','Node.js'].forEach(name=>{if(!skills.some(v=>String(typeof v==='string'?v:(v&&v.name)||'').toLowerCase()===name.toLowerCase()))skills.push(name);});adminOriginalSettings={...adminOriginalSettings,skills};}fillAdmin(adminOriginalSettings);
         status.textContent=data?'Your saved settings are loaded.':'No saved settings yet. Your current website content is ready to edit.';
         return true;
       }catch(error){
