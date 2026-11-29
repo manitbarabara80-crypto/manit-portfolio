@@ -1057,7 +1057,7 @@ footer{background:#080f1f!important;border-top-color:rgba(148,173,218,.16)!impor
       if(!adminDialog.open)adminDialog.showModal();
       await loadAdminSettings();
     }
-    function safeAdminUrl(value){try{const u=new URL(value,location.href);return ['http:','https:','mailto:','tel:'].includes(u.protocol)?u.href:'#';}catch{return '#';}}
+    function normalizeSocialUrl(platform,value){let raw=String(value||'').trim();if(!raw)return '';const name=String(platform||'').trim().toLowerCase();if(name==='whatsapp'||name==='whats app'||name==='wa'){if(/^https?:\/\//i.test(raw)){try{const u=new URL(raw);if(/(wa\.me|whatsapp\.com)$/i.test(u.hostname))return u.href;}catch{}}const digits=raw.replace(/\D/g,'');if(digits.length>=7)return 'https://wa.me/'+digits;return '';}if(name==='email'||name==='e-mail'){return raw.startsWith('mailto:')?raw:'mailto:'+raw;}if(name==='telegram'&&!/^https?:\/\//i.test(raw)){raw='https://t.me/'+raw.replace(/^@/,'');}else if(name==='facebook'&&!/^https?:\/\//i.test(raw)){raw='https://www.facebook.com/'+raw.replace(/^@/,'');}else if(name==='instagram'&&!/^https?:\/\//i.test(raw)){raw='https://www.instagram.com/'+raw.replace(/^@/,'');}else if(name==='tiktok'&&!/^https?:\/\//i.test(raw)){raw='https://www.tiktok.com/@'+raw.replace(/^@/,'');}else if(name==='github'&&!/^https?:\/\//i.test(raw)){raw='https://github.com/'+raw.replace(/^@/,'');}else if(name==='linkedin'&&!/^https?:\/\//i.test(raw)){raw='https://www.linkedin.com/in/'+raw.replace(/^@/,'');}else if(name==='youtube'&&!/^https?:\/\//i.test(raw)){raw='https://www.youtube.com/@'+raw.replace(/^@/,'');}if(!/^(https?:|mailto:|tel:)/i.test(raw))raw='https://'+raw;return raw;}function safeAdminUrl(value){try{let raw=String(value||'').trim();if(!raw)return '#';if(!/^(https?:|mailto:|tel:)/i.test(raw)&&!raw.startsWith('#')&&!raw.startsWith('/'))raw='https://'+raw;const u=new URL(raw,location.href);return ['http:','https:','mailto:','tel:'].includes(u.protocol)?u.href:'#';}catch{return '#';}}
     function applyPublicSettings(s){
       renderCustomPublicSections(Array.isArray(s.customSections)?s.customSections:[]);
       if(!s)return;
@@ -1085,6 +1085,7 @@ footer{background:#080f1f!important;border-top-color:rgba(148,173,218,.16)!impor
         document.querySelectorAll('.socials,.contact-socials').forEach(box=>{
           box.replaceChildren();
           Object.entries(socials).forEach(([name,url])=>{
+            url=normalizeSocialUrl(name,url);
             const generic=/^https:\/\/(t\.me|facebook\.com|instagram\.com|linkedin\.com|tiktok\.com)\/?$/i.test(url||'');
             const valid=!!String(url||'').trim()&&!generic&&safeAdminUrl(url)!=='#';
             if(!valid)return;
