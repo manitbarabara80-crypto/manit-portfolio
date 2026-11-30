@@ -766,6 +766,21 @@ html{scroll-padding-top:84px}body{overflow-x:hidden}img,video,iframe{max-width:1
 @media(max-width:620px){.wrap{width:calc(100% - 28px)}section{padding:64px 0}.hero-copy h1{font-size:clamp(2.15rem,10.5vw,3.4rem);line-height:1.08}.hero-copy p{font-size:1rem}.profile-id-card{max-width:calc(100% - 18px)}.profile-id-copy strong{overflow-wrap:anywhere}.profile-id-copy small{line-height:1.45}.about-grid{gap:30px}.services-grid,.projects-grid,.contact-grid{grid-template-columns:minmax(0,1fr)}.project-art{height:auto;min-height:190px}.project-copy{padding:18px}.contact-card,.contact-form{padding:18px}.admin-grid{grid-template-columns:minmax(0,1fr)}.admin-field.full,.admin-section{grid-column:1/-1}.admin-actions button{min-height:46px}.admin-project-video-preview{padding:9px}.admin-project-video-preview video{max-height:230px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
+
+<style id="professional-circular-profile">
+/* Restore a clean, premium circular portrait across desktop and mobile */
+#home .portrait-wrap{position:relative;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;min-width:0;min-height:0!important;gap:0!important;margin:0 auto!important;padding:24px 0 10px!important}
+#home .portrait-wrap:before{content:"";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(390px,94%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(139,92,246,.18),rgba(34,211,238,.07) 52%,transparent 72%);filter:blur(12px);pointer-events:none}
+#home .portrait-wrap:after{display:none!important;content:none!important}
+#home .portrait{position:relative;z-index:1;width:clamp(260px,31vw,350px)!important;aspect-ratio:1!important;height:auto!important;flex:0 0 auto!important;padding:7px!important;border-radius:50%!important;overflow:hidden!important;background:linear-gradient(135deg,#a78bfa 0%,#7c3aed 38%,#22d3ee 72%,#a7f3d0 100%)!important;box-shadow:0 0 0 1px rgba(255,255,255,.12),0 18px 55px rgba(0,0,0,.38),0 0 36px rgba(124,58,237,.2)!important}
+#home .portrait img{display:block!important;width:100%!important;height:100%!important;aspect-ratio:1!important;object-fit:cover!important;object-position:center 35%!important;border:4px solid #0c1422!important;border-radius:50%!important;padding:0!important;background:#0c1422!important}
+#home .profile-id-card{position:relative!important;z-index:2;display:flex!important;align-items:center!important;gap:12px!important;width:min(100%,420px)!important;margin:22px auto 0!important;padding:12px 16px!important;border:1px solid rgba(167,139,250,.3)!important;border-radius:16px!important;background:linear-gradient(135deg,rgba(16,25,43,.96),rgba(24,18,45,.96))!important;box-shadow:0 12px 30px rgba(0,0,0,.22)!important;text-align:left!important}
+#home .profile-id-icon{width:44px!important;height:44px!important;flex:0 0 44px!important;border-radius:13px!important;background:linear-gradient(135deg,#7c3aed,#2563eb)!important;font-size:23px!important;box-shadow:0 5px 16px rgba(124,58,237,.25)!important}
+#home .profile-id-copy strong{font-size:1.03rem!important;line-height:1.35!important;letter-spacing:-.01em!important;color:#f8fafc!important}
+#home .profile-id-copy small{font-size:.78rem!important;line-height:1.45!important;color:#cbd5e1!important}
+@media(max-width:900px){#home .portrait-wrap{padding:12px 0 4px!important}#home .portrait{width:min(320px,78vw)!important}#home .profile-id-card{width:min(90%,420px)!important;margin-top:20px!important}}
+@media(max-width:420px){#home .portrait{width:min(290px,76vw)!important;padding:6px!important}#home .portrait img{border-width:3px!important}#home .profile-id-card{padding:10px 12px!important;gap:10px!important}#home .profile-id-icon{width:40px!important;height:40px!important;flex-basis:40px!important}}
+</style>
 </head>
 <body>
   <header class="nav" id="nav"><div class="wrap nav-inner">
