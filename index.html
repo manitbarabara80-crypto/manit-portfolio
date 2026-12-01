@@ -1379,5 +1379,23 @@ footer{padding:30px 0}
  const observer=new MutationObserver(records=>records.forEach(record=>{if(record.type==='characterData')translateNode(record.target);else record.addedNodes.forEach(node=>{if(node.nodeType===Node.TEXT_NODE)translateNode(node);else if(node.nodeType===Node.ELEMENT_NODE){const w=document.createTreeWalker(node,NodeFilter.SHOW_TEXT);let t;while(t=w.nextNode())translateNode(t);}});}));
  observer.observe(document.body,{subtree:true,childList:true,characterData:true});
 })();
-</script></body>
+</script><style id="technology-brand-colors">
+.stack-tags span{gap:7px;padding:7px 10px}.stack-tags span .stack-brand-icon{width:19px;height:19px;flex:0 0 19px;object-fit:contain;display:inline-block}.stack-tags span .stack-brand-label{display:inline-block}.stack-tags span:has(.stack-brand-icon){border-color:rgba(255,255,255,.13);background:rgba(255,255,255,.045)}
+</style>
+<script id="technology-brand-icons">
+(()=>{
+ const logos={
+ 'HTML5':'html5','CSS3':'css3','JavaScript':'javascript','TypeScript':'typescript','React':'react','Next.js':'nextjs','Vue.js':'vuejs','Angular':'angularjs','Svelte':'svelte','Bootstrap':'bootstrap','Tailwind CSS':'tailwindcss','Sass / SCSS':'sass','jQuery':'jquery','Vite':'vitejs','Webpack':'webpack',
+ 'Node.js':'nodejs','Express.js':'express','NestJS':'nestjs','PHP':'php','Laravel':'laravel','Python':'python','Django':'django','Flask':'flask','Java':'java','Spring Boot':'spring','C#':'csharp','.NET':'dotnetcore','Kotlin':'kotlin','Swift':'swift','Dart':'dart','C':'c','C++':'cplusplus','Go':'go','Rust':'rust','Ruby':'ruby','R':'r',
+ 'MySQL':'mysql','PostgreSQL':'postgresql','MongoDB':'mongodb','SQLite':'sqlite','SQL Server':'microsoftsqlserver','Firebase':'firebase','Redis':'redis','MariaDB':'mariadb','Oracle Database':'oracle',
+ 'Git':'git','GitHub':'github','VS Code':'vscode','Visual Studio':'visualstudio','Postman':'postman','Docker':'docker','Linux':'linux','Figma':'figma','Android':'android','Android Studio':'androidstudio','React Native':'react','Flutter':'flutter','Expo':'expo'
+ };
+ document.querySelectorAll('.stack-tags span').forEach(tag=>{
+   const label=tag.textContent.trim(),slug=logos[label];if(!slug||tag.querySelector('img'))return;
+   const img=document.createElement('img');img.className='stack-brand-icon';img.loading='lazy';img.decoding='async';img.alt='';img.setAttribute('aria-hidden','true');img.src='https://cdn.jsdelivr.net/gh/devicons/devicon/icons/'+slug+'/'+slug+'-original.svg';
+   const text=document.createElement('span');text.className='stack-brand-label';text.textContent=label;tag.textContent='';tag.append(img,text);
+ });
+})();
+</script>
+</body>
 </html>
