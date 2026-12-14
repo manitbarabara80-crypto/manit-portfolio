@@ -18,8 +18,9 @@ HTML · CSS · JavaScript · PHP · Java · C++ · Python · MySQL · Git · Git
 ## Featured project
 
 - **Manita Omo Valley Website** — a live tourism website introducing visitors to South Omo destinations, living cultures, heritage, local stories, and travel experiences. [Open the live website](https://manitaomovalley.infinityfreeapp.com/).
+- **Hanna Secondary School System** — a bilingual PHP/MySQL school website and management system covering admissions, student records, results, attendance, and teacher workflows. It is currently a local build; a public demo link will be added after PHP/MySQL hosting is configured.
 
-The portfolio’s project section currently highlights this featured website. Additional projects can be added by the owner through the existing Supabase-powered customization dashboard.
+The portfolio’s project section highlights the live tourism website and the local school-system build. The school-system preview is illustrative and does not expose student records.
 
 ## Search engines
 
