@@ -289,15 +289,16 @@ function updateTranslationWarning(){
  warning.textContent=missing?'የአንዳንድ የትምህርት ቤት መረጃ የአማርኛ ትርጉም አልተሞላም፤ በWebsite manager ውስጥ ያለውን “Amharic” መስክ ይሙሉ።':'';
  warning.hidden=!missing;
 }
-function toggleLanguage(){L=L==='en'?'am':'en';try{localStorage.setItem('hanna-language',L)}catch(error){console.warn('The language preference could not be saved.',error)}pubL()}
+function toggleLanguage(){L=L==='en'?'am':'en';try{localStorage.setItem('hanna-language',L)}catch(error){console.warn('The language preference could not be saved.',error)}pubL();updateStaticPreviewNotice()}
 const CT={addr:'',tel:'',mail:'',hrs:''};
 const gs=id=>document.getElementById(id).scrollIntoView({behavior:'smooth'});
 function showSite(){$('#login').hidden=true;$('#dash').hidden=true;$('#site').hidden=false;pubL();scrollTo(0,0)}
-function showLogin(){$('#site').hidden=true;$('#login').hidden=false;localizeStaticUI($('#login'));scrollTo(0,0)}
+function showPreviewNotice(){const title=L==='am'?'የድረገጹ ቅድመ እይታ':'School website preview',message=L==='am'?'የሃና ት/ቤት ዋና ድረገጽ ማሳያ ነው። የተማሪ መግቢያ፣ የመመዝገቢያ ቅጽ፣ መልዕክቶች እና የተቀመጠ መረጃ ለመጠቀም የPHP/MySQL ሰርቨር ያስፈልጋል።':'The original Hanna school website is shown here as a portfolio preview. Student sign-in, online applications, contact messages, and saved content require the live PHP/MySQL server.',button=L==='am'?'ገባኝ':'Understood';modal(`<h2>${title}</h2><p>${message}</p><button class="btn g" onclick="shut(this)">${button}</button>`)}
+function showLogin(){if(staticPortfolioPreview){showPreviewNotice();return}$('#site').hidden=true;$('#login').hidden=false;localizeStaticUI($('#login'));scrollTo(0,0)}
 function apiRequest(action,data){return fetch(`api.php?action=${encodeURIComponent(action)}`,{method:'POST',headers:{'Content-Type':'application/json'},credentials:'same-origin',body:JSON.stringify(Object.assign({token:formToken},data))}).then(async response=>{const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'The request could not be completed.');return result})}
 let formToken='';
 function getFormToken(){if(formToken)return Promise.resolve(formToken);return fetch('api.php?action=token',{credentials:'same-origin'}).then(async response=>{const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Could not connect to the school server.');formToken=result.token;return formToken})}
-function sendMsg(){const v=i=>$('#c'+i).value.trim();if(!v(1)||!v(3)){$('#cm').style.color='';$('#cm').textContent='Enter your name and a message.';return}$('#cm').style.color='';$('#cm').textContent='Sending…';getFormToken().then(()=>apiRequest('contact',{name:v(1),phone:v(2),message:v(3)})).then(()=>{[1,2,3].forEach(i=>$('#c'+i).value='');$('#cm').style.color='var(--blue)';$('#cm').textContent='Thank you. Your message was sent to the school office.'}).catch(error=>{$('#cm').textContent=error.message})}
+function sendMsg(){if(staticPortfolioPreview){showPreviewNotice();return}const v=i=>$('#c'+i).value.trim();if(!v(1)||!v(3)){$('#cm').style.color='';$('#cm').textContent='Enter your name and a message.';return}$('#cm').style.color='';$('#cm').textContent='Sending…';getFormToken().then(()=>apiRequest('contact',{name:v(1),phone:v(2),message:v(3)})).then(()=>{[1,2,3].forEach(i=>$('#c'+i).value='');$('#cm').style.color='var(--blue)';$('#cm').textContent='Thank you. Your message was sent to the school office.'}).catch(error=>{$('#cm').textContent=error.message})}
 const R=(x,y,w,h,f,o=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" opacity="${o}"/>`,C=(x,y,r,f,o=1)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" opacity="${o}"/>`;
 const tree=(x,y)=>R(x-7,y,14,70,'#6b4a2b')+C(x,y-8,52,'#2f7d3e')+C(x-34,y+14,36,'#3f9150')+C(x+34,y+14,36,'#3f9150');
 const flag=(x,y)=>R(x,y,8,560,'#6a6f7a')+R(x+8,y+6,120,28,'#078930')+R(x+8,y+34,120,28,'#fcdd09')+R(x+8,y+62,120,28,'#da121a')+C(x+68,y+48,17,'#0f47af');
@@ -331,7 +332,10 @@ function lb(i){gi=(i+GAL.length)%GAL.length;let d=$('#lbx');if(!d){d=document.cr
 document.addEventListener('keydown',e=>{const d=$('#lbx');if(!d)return;if(e.key=='Escape')d.remove();if(e.key=='ArrowRight')lb(gi+1);if(e.key=='ArrowLeft')lb(gi-1)});
 const HS=[{a:'r',s:'bldg',v:0,b:[['Apply for admission','openReg()'],['About Us',"gs('about')"]]},{a:'l',h:'Learning that prepares you for tomorrow',p:'Grades 9–12 with Natural Science and Social Science streams, taught by dedicated teachers.',s:'room',b:[['Our academics',"gs('academics')"],['School gallery',"gs('gallery')"]]},{a:'r',h:'Admissions are open',p:'Apply online from home. The registrar will contact you after checking your documents.',s:'bldg',v:1,b:[['Apply now','openReg()'],['How to join',"gs('admissions')"]]},{a:'l',h:'Student account access',p:'Admitted students can sign in and change their password. Academic records remain a preview.',s:'ict',b:[['Student sign in','showLogin()'],['Our services',"gs('services')"]]}];
 const BASE_HS=HS.map(x=>({...x}));
-let hi=0,hp=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const staticPortfolioPreview=location.hostname.endsWith('github.io')||location.protocol==='file:';
+document.documentElement.classList.toggle('static-portfolio-preview',staticPortfolioPreview);
+function updateStaticPreviewNotice(){if(!staticPortfolioPreview)return;const warning=$('#site-load-warning');warning.textContent=L==='am'?'የፖርትፎሊዮ ቅድመ እይታ፡ ዋናው የትምህርት ቤት ገጽ እዚህ ይታያል። የዳታቤዝ፣ የመግቢያ እና የቅጽ ባህሪያት በXAMPP/PHP ሰርቨር ላይ ይሰራሉ።':'Portfolio preview: the original school homepage is shown here. Database, sign-in, and form features run on the XAMPP/PHP server.';warning.hidden=false}
+let hi=0,hp=staticPortfolioPreview||matchMedia('(prefers-reduced-motion:reduce)').matches;
 function heroR(){
  if(!siteContent){const t=SX[L];HS[0].h=t[8];HS[0].p=t[9]}
  const sharedHero=siteMedia.find(x=>x.slot=='hero');
@@ -339,12 +343,12 @@ function heroR(){
   const hero=siteMedia.find(image=>image.slot===`hero_${i+1}`)||sharedHero;
   const heading=i===0?'h1':'h2';
   return `<div class="sl ${x.a} ${i==hi?'on':''}"><div class="bg">${hero?`<img src="${esc(hero.url)}" alt="">`:sc(x.s,x.v)}</div><div class="tx"><span class="pill">${esc(siteContent?siteContent.identity.motto:'FEDERAL DEMOCRATIC REPUBLIC OF ETHIOPIA')}</span><${heading}>${esc(x.h)}</${heading}><p>${esc(x.p)}</p><div class="bt">${x.b.map((b,j)=>`<button class="btn" ${j?'style="background:transparent;color:#fff;border:1px solid #fff9"':''} onclick="${b[1]}">${b[0]}</button>`).join('')}</div></div></div>`;
- }).join('')+`<div class="hc">${HS.map((x,i)=>`<button class="dt ${i==hi?'on':''}" onclick="hg(${i})" aria-label="Slide ${i+1}"></button>`).join('')}<button class="cb" onclick="hg(hi-1)" aria-label="Previous slide">‹</button><button class="cb" id="hpb" onclick="hp=!hp;hupd()" aria-label="Pause or play slides">${hp?'▶':'⏸'}</button><button class="cb" onclick="hg(hi+1)" aria-label="Next slide">›</button></div>`;
+ }).join('')+`<div class="hc">${HS.map((x,i)=>`<button class="dt ${i==hi?'on':''}" onclick="hg(${i})" aria-label="Slide ${i+1}"></button>`).join('')}<button class="cb" onclick="hg(hi-1)" aria-label="Previous slide">‹</button>${staticPortfolioPreview?'':`<button class="cb" id="hpb" onclick="hp=!hp;hupd()" aria-label="Pause or play slides">${hp?'▶':'⏸'}</button>`}<button class="cb" onclick="hg(hi+1)" aria-label="Next slide">›</button></div>`;
  $('#hs').className='hs'+(HS[hi].a=='r'?' rr':'');
 }
 function hg(n){hi=(n+HS.length)%HS.length;document.querySelectorAll('#hs .sl').forEach((e,i)=>e.classList.toggle('on',i==hi));document.querySelectorAll('#hs .dt').forEach((e,i)=>e.classList.toggle('on',i==hi));$('#hs').classList.toggle('rr',HS[hi].a=='r')}
 function hupd(){$('#hpb').textContent=hp?'▶':'⏸'}
-setInterval(()=>{if(!hp&&!document.hidden&&!$('#site').hidden)hg(hi+1)},6500);
+if(!staticPortfolioPreview)setInterval(()=>{if(!hp&&!document.hidden&&!$('#site').hidden)hg(hi+1)},6500);
 function siteT(){const t=SX[L],ix={sn0:0,sn1:1,sn2:2,sn3:3,sn4:4,sn5:5,sn6:6,sn7:7};for(const k in ix)$('#'+k).textContent=t[ix[k]];heroR();galR();$('#sn8').textContent=L=='en'?'Gallery':'ፎቶ ማህደር';
  $('#sst').innerHTML=[['9–12','Grades'],['2','Semesters'],['N / S','Upper-grade streams'],['Online','Admissions']].map(x=>`<div><b>${x[0]}</b><span>${x[1]}</span></div>`).join('');
  $('#sdir').textContent='School Administration';
@@ -444,7 +448,7 @@ function rej(ref){S.apps.find(a=>a.ref==ref).status='rejected';save();drawApp()}
 function appr(ref){const a=S.apps.find(x=>x.ref==ref),n=Math.max(...S.students.map(s=>+s.id.split('/')[1]),1000)+1,id='HSS/'+n,pw=String(100000+r(900000)),c=S.students.filter(s=>s.grade==a.grade&&s.stream==a.stream&&s.section=='A').length;
  S.students.push({id,pw,status:'Active',name:`${a.first} ${a.father} ${a.gf}`,sex:a.sex,grade:a.grade,stream:a.stream,section:c<40?'A':'B',phone:a.phone,zone:a.zone});a.status='approved';save();drawApp();
  modal(`<h2>Student admitted</h2><p>Give these login details to the family:</p><p>Student ID: <b>${id}</b><br>Password: <b>${pw}</b></p><button class="btn g" onclick="shut(this)">Done</button>`)}
-function openReg(){modal(`
+function openReg(){if(staticPortfolioPreview){showPreviewNotice();return}modal(`
 <h2>Admission application</h2>
 <div class="fg">
  <div><label for="r1">First name *</label><input id="r1" autocomplete="given-name" required></div>
@@ -469,7 +473,7 @@ function sendReg(){const v=i=>$('#r'+i).value.trim();if(![1,2,3,5,7,14,15].every
  const g=+v(11),a={first:v(1),father:v(2),grandfather:v(3),sex:v(4),birth_date:`${v(5)} ${v(6)} ${v(7)}`,region:v(8),zone:v(9),woreda:v(10),grade:g,stream:g>=11?v(12):'',previous_school:v(13),guardian:v(14),phone:v(15)};
  $('#re').textContent='Submitting…';getFormToken().then(()=>apiRequest('admission',a)).then(result=>{$('#re').closest('.box').innerHTML=`<h2>Application received</h2><p>Your reference number is <b>${esc(result.reference)}</b>. The registrar will review your application and contact your guardian.</p><button class="btn g" onclick="shut(this)">Close</button>`}).catch(error=>{$('#re').textContent=error.message})}
 pubL();
-fetch('api.php?action=site-content',{credentials:'same-origin'}).then(async response=>{const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Website updates are unavailable.');return result}).then(result=>{siteContent=result.content;siteMedia=result.media;pubL()}).catch(error=>{console.error('School website content could not be loaded.',error);const warning=$('#site-load-warning');warning.textContent=L==='am'?'የተቀመጠውን የትምህርት ቤት መረጃ መጫን አልተቻለም። ይህ ገጽ መደበኛውን መረጃ እያሳየ ነው፤ እባክዎ ገጹን እንደገና ይጫኑ ወይም የትምህርት ቤቱን ቢሮ ያነጋግሩ።':'Some saved school content could not be loaded. This page is showing its standard information; please refresh or contact the school office.';warning.hidden=false});
+if(staticPortfolioPreview)updateStaticPreviewNotice();else fetch('api.php?action=site-content',{credentials:'same-origin'}).then(async response=>{const result=await response.json();if(!response.ok||!result.ok)throw new Error(result.error||'Website updates are unavailable.');return result}).then(result=>{siteContent=result.content;siteMedia=result.media;pubL()}).catch(error=>{console.error('School website content could not be loaded.',error);const warning=$('#site-load-warning');warning.textContent=L==='am'?'የተቀመጠውን የትምህርት ቤት መረጃ መጫን አልተቻለም። ይህ ገጽ መደበኛውን መረጃ እያሳየ ነው፤ እባክዎ ገጹን እንደገና ይጫኑ ወይም የትምህርት ቤቱን ቢሮ ያነጋግሩ።':'Some saved school content could not be loaded. This page is showing its standard information; please refresh or contact the school office.';warning.hidden=false});
 </script>
 </body>
 </html>

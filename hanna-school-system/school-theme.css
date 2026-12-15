@@ -123,6 +123,19 @@ input::placeholder, textarea::placeholder {
   padding: 0 7% 84px;
 }
 
+.static-portfolio-preview .sl {
+  transition: none;
+}
+
+.static-portfolio-preview .sl:not(.on) {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.static-portfolio-preview .sl.on {
+  visibility: visible;
+}
+
 .sl:after {
   background:
     linear-gradient(90deg, rgba(7, 7, 6, .84), rgba(7, 7, 6, .55) 54%, rgba(7, 7, 6, .18)),
