@@ -18,9 +18,9 @@ HTML · CSS · JavaScript · PHP · Java · C++ · Python · MySQL · Git · Git
 ## Featured project
 
 - **Manita Omo Valley Website** — a live tourism website introducing visitors to South Omo destinations, living cultures, heritage, local stories, and travel experiences. [Open the live website](https://manitaomovalley.infinityfreeapp.com/).
-- **Hanna Secondary School System** — a bilingual PHP/MySQL school website and management system covering admissions, student records, results, attendance, and teacher workflows. It is currently a local build; a public demo link will be added after PHP/MySQL hosting is configured.
+- **Hanna Secondary School System** — a bilingual PHP/MySQL school website and management system covering admissions, student records, attendance, results, the student portal, timetables, staff roles, and website content management. [Explore the interactive portfolio demo](https://manitbarabara80-crypto.github.io/manit-portfolio/hanna-school-demo.html), which uses fictional sample data saved only in the visitor's browser.
 
-The portfolio’s project section highlights the live tourism website and the local school-system build. The school-system preview is illustrative and does not expose student records.
+The demo showcases front-end workflows only; it has no authentication and is not connected to a school database. The production PHP/MySQL backend remains a local build and is not publicly hosted. Do not enter real student or staff data into the demo.
 
 The profile portrait is included in `assets/profile/` as a local fallback, so the portfolio can still show it if the external image service is unavailable. The owner can continue changing the portrait through the portfolio editor.
 

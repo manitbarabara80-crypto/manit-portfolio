@@ -1039,7 +1039,7 @@ body{background:#050606!important;background-image:radial-gradient(ellipse at 12
         </article>
         
       </div>
-      <p class="project-note">Hanna Secondary School now includes a public interactive front-end demo. Demo changes are stored locally in your browser and are not connected to a production school database.</p>
+      <p class="project-note">Explore admissions, student records, attendance, results, the student portal, timetable, staff roles, website content and school oversight using fictional browser-only data. The PHP/MySQL production backend is not publicly hosted.</p>
     </div></section>
 <section id="contact"><div class="wrap">
       <h2 class="section-title">Get In <span>Touch</span></h2>
@@ -1345,7 +1345,7 @@ body{background:#050606!important;background-image:radial-gradient(ellipse at 12
       status.textContent='INTERACTIVE DEMO';
       titleRow.append(title,status);
       const description=document.createElement('p');
-      description.textContent='Real Hanna Secondary School System homepage screenshot. Explore the school portal preview, services, academics, gallery, admissions, calendar, staff, notices and contact sections.';
+      description.textContent='Explore fictional workflows for admissions, student records, attendance, results, student portal, timetable, staff roles, website content and school oversight. This public static demo is not connected to the school database; the PHP/MySQL backend is not hosted.';
       const tags=document.createElement('div');
       tags.className='showcase-tags';
       ['PHP','MySQL','JavaScript','HTML','CSS'].forEach(name=>{
@@ -1353,10 +1353,11 @@ body{background:#050606!important;background-image:radial-gradient(ellipse at 12
         tag.textContent=name;
         tags.appendChild(tag);
       });
-      const demoLink=document.createElement('a');demoLink.className='showcase-link';demoLink.href='hanna-school-demo.html';demoLink.target='_blank';demoLink.rel='noopener noreferrer';demoLink.textContent='View Website Preview & Demo ↗';copy.append(titleRow,description,tags,demoLink);
+      const demoLink=document.createElement('a');demoLink.className='showcase-link';demoLink.href='hanna-school-demo.html';demoLink.target='_blank';demoLink.rel='noopener noreferrer';demoLink.textContent='Explore Interactive School Demo ↗';copy.append(titleRow,description,tags,demoLink);
       card.append(art,copy);
       grid.appendChild(card);
     }
+    renderSchoolProjectCard();
     const renderPortfolioSettings=applyPublicSettings;
     applyPublicSettings=function(settings){
       renderPortfolioSettings(settings);
@@ -1488,9 +1489,11 @@ body{background:#050606!important;background-image:radial-gradient(ellipse at 12
  Object.assign(translations,{
    'Selected live websites and practical software projects built for real-world needs.':'በቀጥታ የሚሰሩ ድረገጾችና ተግባራዊ የሶፍትዌር ፕሮጀክቶች።',
    'Hanna Secondary School System':'የሃና ሁለተኛ ደረጃ ትምህርት ቤት ስርዓት',
+   'INTERACTIVE DEMO':'በይነተገናኝ ማሳያ',
    'LOCAL BUILD':'የአካባቢ ስሪት',
-   'A bilingual school website and management system for admissions, student records, results, attendance, and teacher workflows.':'ለምዝገባ፣ ለተማሪ መዝገቦች፣ ለውጤት፣ ለክትትልና ለመምህራን ሥራዎች የሚያገለግል በሁለት ቋንቋ የተዘጋጀ የትምህርት ቤት ድረገጽና የአስተዳደር ስርዓት።',
-   'The school system is shown as a local build; a public demo will be linked after PHP/MySQL hosting is configured.':'የትምህርት ቤቱ ስርዓት የአካባቢ ስሪት ስለሆነ በይፋ የሚታይ ማሳያ አሁን የለውም፤ PHP/MySQL ማስተናገጃ ከተዘጋጀ በኋላ አገናኝ ይጨመራል።',
+   'Explore admissions, student records, attendance, results, the student portal, timetable, staff roles, website content and school oversight using fictional browser-only data. The PHP/MySQL production backend is not publicly hosted.':'የተማሪ መግቢያ፣ የተማሪ መዝገቦች፣ ክትትል፣ ውጤቶች፣ የተማሪ ፖርታል፣ የጊዜ ሰሌዳ፣ የሰራተኛ ሚናዎች፣ የድረገጽ ይዘት እና የትምህርት ቤት ክትትል በምናባዊ የአሳሽ መረጃ ይሞክሩ። የPHP/MySQL የምርት ጀርባ ስርዓት በይፋ አልተስተናገደም።',
+   'Explore fictional workflows for admissions, student records, attendance, results, student portal, timetable, staff roles, website content and school oversight. This public static demo is not connected to the school database; the PHP/MySQL backend is not hosted.':'ለምዝገባ፣ ለተማሪ መዝገቦች፣ ለክትትል፣ ለውጤት፣ ለተማሪ ፖርታል፣ ለጊዜ ሰሌዳ፣ ለሰራተኞች ሚና፣ ለድረገጽ ይዘትና ለትምህርት ቤት ክትትል የተዘጋጁ ምናባዊ ሂደቶችን ይሞክሩ። ይህ የህዝብ ማሳያ ከትምህርት ቤቱ ዳታቤዝ ጋር አልተገናኘም፤ PHP/MySQL ጀርባ ስርዓቱ በይፋ አልተስተናገደም።',
+   'Explore Interactive School Demo ↗':'የትምህርት ቤቱን በይነተገናኝ ማሳያ ይመልከቱ ↗',
    'Hanna Secondary School management portal preview':'የሃና ሁለተኛ ደረጃ ትምህርት ቤት አስተዳደር ስርዓት ቅድመ እይታ'
  });
  const titleEN=document.title; let lang=localStorage.getItem('manitPortfolioLanguage')==='am'?'am':'en';
