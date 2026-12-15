@@ -1101,19 +1101,27 @@ body{background:radial-gradient(ellipse at 12% 18%,rgba(139,92,246,.10),transpar
     </div></section>
     <section id="projects" aria-labelledby="projectsTitle"><div class="wrap">
       <h2 class="section-title reveal" id="projectsTitle">Featured <span>Projects</span></h2>
-      <p class="projects-intro reveal">Selected live websites and practical software projects built for real-world needs.</p>
+      <p class="projects-intro reveal">Explore deployed work and interactive project demos. Preview images are captured from the published pages where available.</p>
       <div class="projects-grid visual-projects">
         <article class="project showcase-card reveal" data-project-kind="live" data-project-url="https://manitaomovalley.infinityfreeapp.com/" tabindex="0" role="link" aria-label="Open Manita Omo Valley Website">
-          <div class="showcase-art tourism-art" role="img" aria-label="Illustrative tourism website interface preview">
-            <div class="screen-top"><b>MANITA <span>OMO VALLEY</span></b><small>DESTINATIONS　 CULTURE　 JOURNEYS</small></div>
-            <div class="tourism-screen"><small>DISCOVER SOUTH OMO · ETHIOPIA</small><strong>A journey beyond<br><i>the ordinary.</i></strong><p>Explore landscapes, living cultures and local stories.</p><span>EXPLORE OMO VALLEY　↗</span></div>
-            <div class="screen-bottom"><span>DESTINATIONS</span><span>LOCAL STORIES</span><span>PLAN A VISIT</span></div>
+          <div class="showcase-art live-screenshot-art">
+            <div class="screenshot-label"><span class="capture-dot"></span> LIVE SITE SCREENSHOT <span>01</span></div>
+            <img class="project-live-screenshot" src="https://image.thum.io/get/width/1200/crop/700/noanimate/https://manitaomovalley.infinityfreeapp.com/" alt="Captured screenshot of the live Manita Omo Valley tourism website" loading="lazy" onerror="this.onerror=null;this.src='assets/project-previews/tourism.svg';">
+            <span class="screenshot-caption">Manita Omo Valley · deployed website</span>
           </div>
-          <div class="showcase-copy"><div class="showcase-title"><h3>🌍 Manita Omo Valley Website</h3><span class="project-status live">LIVE WEBSITE</span></div><p>A cinematic tourism website introducing visitors to Omo Valley destinations, living cultures, heritage, local stories and travel experiences across South Omo.</p><div class="showcase-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span></div><a class="showcase-link" href="https://manitaomovalley.infinityfreeapp.com/" target="_blank" rel="noopener noreferrer" >View Project & Use Website <span>↗</span></a></div>
+          <div class="showcase-copy"><div class="showcase-title"><h3>🌍 Manita Omo Valley</h3><span class="project-status live">LIVE WEBSITE</span></div><p>My deployed tourism website presenting South Omo destinations, cultural heritage, local stories and travel experiences through a visitor-focused web experience.</p><div class="showcase-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span><span>MySQL</span></div><a class="showcase-link" href="https://manitaomovalley.infinityfreeapp.com/" target="_blank" rel="noopener noreferrer">Visit Live Website <span>↗</span></a></div>
+        </article>
+        <article class="project showcase-card reveal" data-project-kind="demo" data-project-url="https://manitbarabara80-crypto.github.io/manit-portfolio/hanna-school-demo.html" tabindex="0" role="link" aria-label="Open Hanna Secondary School interactive demo">
+          <div class="showcase-art live-screenshot-art school-screenshot-art">
+            <div class="screenshot-label"><span class="capture-dot"></span> INTERACTIVE PROJECT PREVIEW <span>02</span></div>
+            <img class="project-live-screenshot" src="https://image.thum.io/get/width/1200/crop/700/noanimate/https://manitbarabara80-crypto.github.io/manit-portfolio/hanna-school-demo.html" alt="Captured screenshot of Hanna Secondary School browser demo" loading="lazy" onerror="this.onerror=null;this.src='assets/project-previews/hanna-real-preview.svg';">
+            <span class="screenshot-caption">Hanna Secondary School · public browser demo</span>
+          </div>
+          <div class="showcase-copy"><div class="showcase-title"><h3>🏫 Hanna Secondary School System</h3><span class="project-status demo">INTERACTIVE DEMO</span></div><p>A school-management interface concept covering school overview, student workflows, attendance, results and administration. The public demo uses sample browser-side data; the PHP/MySQL backend is not hosted on GitHub Pages.</p><div class="showcase-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>React / Node.js learning stack</span><span>School workflows</span></div><a class="showcase-link" href="https://manitbarabara80-crypto.github.io/manit-portfolio/hanna-school-demo.html" target="_blank" rel="noopener noreferrer">Open Interactive Demo <span>↗</span></a></div>
         </article>
         
       </div>
-      <p class="project-note">Explore admissions, student records, attendance, results, the student portal, timetable, staff roles, website content and school oversight using fictional browser-only data. The PHP/MySQL production backend is not publicly hosted.</p>
+      <p class="project-note">Demo note: Hanna School is an interactive front-end preview with sample data. Its PHP/MySQL production backend requires a PHP-capable host and database; GitHub Pages serves the public demo only.</p>
     </div></section>
 <section id="contact"><div class="wrap">
       <h2 class="section-title">Get In <span>Touch</span></h2>
@@ -1697,6 +1705,21 @@ section{position:relative!important}.section-title{color:#faf7ff!important;font-
 footer{border-top:1px solid rgba(207,187,255,.13)!important;color:#bdb2d3!important;background:#0a0813!important}.back-top{background:#c9b2ff!important;color:#1a1030!important}
 @media(max-width:850px){.showcase-card{grid-template-columns:1fr!important}.showcase-art{min-height:340px!important;border-right:0!important;border-bottom:1px solid rgba(207,187,255,.13)!important}.showcase-copy{padding:clamp(22px,5vw,34px)!important}}
 @media(max-width:560px){.showcase-art{min-height:280px!important;padding:14px!important}.tourism-screen{padding:17px!important}.tourism-screen strong{font-size:2.25rem!important}.showcase-copy{padding:20px!important}.showcase-title h3{font-size:1.35rem!important}.showcase-copy>p{font-size:.9rem!important}.projects-intro{margin-top:-22px!important;font-size:.95rem!important}.section-title{margin-bottom:38px!important}}
+</style>
+
+<style id="actual-project-screenshot-cards">
+/* Actual live-page captures in the featured work cards */
+.projects-grid.visual-projects{grid-template-columns:minmax(0,1fr)!important;max-width:1120px!important;gap:30px!important}
+.showcase-card{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr)!important;min-height:420px!important}
+.live-screenshot-art{position:relative!important;display:flex!important;flex-direction:column!important;justify-content:center!important;min-height:390px!important;height:auto!important;padding:18px!important;overflow:hidden!important;background:#0f0b1d!important;border-right:1px solid rgba(207,187,255,.14)!important}
+.project-live-screenshot{display:block!important;width:100%!important;height:100%!important;min-height:320px!important;max-height:490px!important;object-fit:contain!important;object-position:center!important;border-radius:12px!important;background:#f1eef7!important;box-shadow:0 12px 32px rgba(0,0,0,.3)!important}
+.screenshot-label{position:absolute!important;z-index:2;top:27px!important;left:28px!important;right:28px!important;display:flex!important;align-items:center!important;gap:9px!important;padding:9px 12px!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:9px!important;background:rgba(13,9,24,.82)!important;color:#eee6ff!important;font-size:.65rem!important;font-weight:850!important;letter-spacing:.08em!important;backdrop-filter:blur(10px)!important}
+.screenshot-label>span:last-child{margin-left:auto!important;color:#c9b2ff!important}.capture-dot{width:8px!important;height:8px!important;min-width:8px!important;border-radius:50%!important;background:#60d394!important;box-shadow:0 0 10px #60d39488!important}
+.screenshot-caption{position:absolute!important;z-index:2;bottom:27px!important;left:28px!important;right:28px!important;padding:10px 13px!important;border-radius:8px!important;background:rgba(13,9,24,.83)!important;color:#eee6ff!important;font-size:.73rem!important;font-weight:750!important;backdrop-filter:blur(10px)!important}
+.project-status.demo{display:inline-flex!important;align-items:center!important;border:1px solid rgba(196,168,255,.3)!important;background:rgba(143,100,232,.12)!important;color:#d6c3ff!important;border-radius:999px!important;padding:6px 10px!important;font-size:.63rem!important;font-weight:850!important;letter-spacing:.07em!important}
+.school-screenshot-art{background:linear-gradient(135deg,#101b2b,#17112b)!important}.school-screenshot-art .project-live-screenshot{object-fit:cover!important;background:#101827!important}
+@media(max-width:850px){.showcase-card{grid-template-columns:1fr!important}.live-screenshot-art{min-height:300px!important;border-right:0!important;border-bottom:1px solid rgba(207,187,255,.14)!important}.project-live-screenshot{min-height:250px!important;max-height:390px!important}.screenshot-label{top:24px!important;left:24px!important;right:24px!important}.screenshot-caption{left:24px!important;right:24px!important;bottom:24px!important}}
+@media(max-width:560px){.live-screenshot-art{min-height:245px!important;padding:12px!important}.project-live-screenshot{min-height:210px!important}.screenshot-label{top:18px!important;left:18px!important;right:18px!important;font-size:.58rem!important}.screenshot-caption{left:18px!important;right:18px!important;bottom:18px!important;font-size:.65rem!important}}
 </style>
 </body>
 </html>
