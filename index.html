@@ -1353,7 +1353,8 @@ body{background:#050606!important;background-image:radial-gradient(ellipse at 12
         tag.textContent=name;
         tags.appendChild(tag);
       });
-      const demoLink=document.createElement('a');demoLink.className='showcase-link';demoLink.href='hanna-school-demo.html';demoLink.target='_blank';demoLink.rel='noopener noreferrer';demoLink.textContent='Explore Interactive School Demo ↗';copy.append(titleRow,description,tags,demoLink);
+      const demoLink=document.createElement('a');demoLink.className='showcase-link';demoLink.href='hanna-school-demo.html';demoLink.target='_blank';demoLink.rel='noopener noreferrer';demoLink.textContent='Explore Interactive School Demo ↗';
+      const sourceLink=document.createElement('a');sourceLink.className='showcase-link';sourceLink.href='https://github.com/manitbarabara80-crypto/manit-portfolio/tree/main/hanna-school-system';sourceLink.target='_blank';sourceLink.rel='noopener noreferrer';sourceLink.textContent='View PHP/MySQL Source ↗';copy.append(titleRow,description,tags,demoLink,sourceLink);
       card.append(art,copy);
       grid.appendChild(card);
     }
@@ -1494,6 +1495,7 @@ body{background:#050606!important;background-image:radial-gradient(ellipse at 12
    'Explore admissions, student records, attendance, results, the student portal, timetable, staff roles, website content and school oversight using fictional browser-only data. The PHP/MySQL production backend is not publicly hosted.':'የተማሪ መግቢያ፣ የተማሪ መዝገቦች፣ ክትትል፣ ውጤቶች፣ የተማሪ ፖርታል፣ የጊዜ ሰሌዳ፣ የሰራተኛ ሚናዎች፣ የድረገጽ ይዘት እና የትምህርት ቤት ክትትል በምናባዊ የአሳሽ መረጃ ይሞክሩ። የPHP/MySQL የምርት ጀርባ ስርዓት በይፋ አልተስተናገደም።',
    'Explore fictional workflows for admissions, student records, attendance, results, student portal, timetable, staff roles, website content and school oversight. This public static demo is not connected to the school database; the PHP/MySQL backend is not hosted.':'ለምዝገባ፣ ለተማሪ መዝገቦች፣ ለክትትል፣ ለውጤት፣ ለተማሪ ፖርታል፣ ለጊዜ ሰሌዳ፣ ለሰራተኞች ሚና፣ ለድረገጽ ይዘትና ለትምህርት ቤት ክትትል የተዘጋጁ ምናባዊ ሂደቶችን ይሞክሩ። ይህ የህዝብ ማሳያ ከትምህርት ቤቱ ዳታቤዝ ጋር አልተገናኘም፤ PHP/MySQL ጀርባ ስርዓቱ በይፋ አልተስተናገደም።',
    'Explore Interactive School Demo ↗':'የትምህርት ቤቱን በይነተገናኝ ማሳያ ይመልከቱ ↗',
+   'View PHP/MySQL Source ↗':'የPHP/MySQL ምንጭ ኮድን ይመልከቱ ↗',
    'Hanna Secondary School management portal preview':'የሃና ሁለተኛ ደረጃ ትምህርት ቤት አስተዳደር ስርዓት ቅድመ እይታ'
  });
  const titleEN=document.title; let lang=localStorage.getItem('manitPortfolioLanguage')==='am'?'am':'en';
