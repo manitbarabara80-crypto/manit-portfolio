@@ -22,6 +22,8 @@ HTML · CSS · JavaScript · PHP · Java · C++ · Python · MySQL · Git · Git
 
 The portfolio’s project section highlights the live tourism website and the local school-system build. The school-system preview is illustrative and does not expose student records.
 
+The profile portrait is included in `assets/profile/` as a local fallback, so the portfolio can still show it if the external image service is unavailable. The owner can continue changing the portrait through the portfolio editor.
+
 ## Search engines
 
 The repository includes a public `robots.txt` and `sitemap.xml` to help search engines discover the live portfolio.
