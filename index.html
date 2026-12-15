@@ -1328,7 +1328,7 @@ body{background:#050606!important;background-image:radial-gradient(ellipse at 12
       art.setAttribute('aria-label','Hanna Secondary School management portal preview');
       art.style.background='#122441';
       const image=document.createElement('img');
-      image.src='assets/project-previews/school.svg';
+      image.src='assets/project-previews/hanna-real-preview.svg';image.style.objectPosition='top center';
       image.alt='';
       image.setAttribute('aria-hidden','true');
       image.loading='lazy';
@@ -1345,7 +1345,7 @@ body{background:#050606!important;background-image:radial-gradient(ellipse at 12
       status.textContent='INTERACTIVE DEMO';
       titleRow.append(title,status);
       const description=document.createElement('p');
-      description.textContent='Explore a public interactive school portal preview with student records, attendance tracking, dashboard summaries and a sample scorebook.';
+      description.textContent='Real Hanna Secondary School System homepage screenshot. Explore the school portal preview, services, academics, gallery, admissions, calendar, staff, notices and contact sections.';
       const tags=document.createElement('div');
       tags.className='showcase-tags';
       ['PHP','MySQL','JavaScript','HTML','CSS'].forEach(name=>{
@@ -1353,7 +1353,7 @@ body{background:#050606!important;background-image:radial-gradient(ellipse at 12
         tag.textContent=name;
         tags.appendChild(tag);
       });
-      const demoLink=document.createElement('a');demoLink.className='showcase-link';demoLink.href='hanna-school-demo.html';demoLink.target='_blank';demoLink.rel='noopener noreferrer';demoLink.textContent='View Project & Use Demo ↗';copy.append(titleRow,description,tags,demoLink);
+      const demoLink=document.createElement('a');demoLink.className='showcase-link';demoLink.href='hanna-school-demo.html';demoLink.target='_blank';demoLink.rel='noopener noreferrer';demoLink.textContent='View Website Preview & Demo ↗';copy.append(titleRow,description,tags,demoLink);
       card.append(art,copy);
       grid.appendChild(card);
     }
