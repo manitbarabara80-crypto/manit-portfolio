@@ -779,6 +779,23 @@ section:not(.hero){background:#fff;color:#111827}
 @keyframes portrait-sway{0%,100%{transform:translateX(0) translateY(0)}25%{transform:translateX(-7px) translateY(-3px)}75%{transform:translateX(7px) translateY(1px)}}
 @media(max-width:800px){.portrait-wrap{min-height:360px!important;width:100%!important}.portrait{height:min(88vw,470px)!important;width:100%!important}.portrait img{object-fit:contain!important;object-position:center bottom!important}}
 @media(prefers-reduced-motion:reduce){.portrait-wrap,.portrait{animation:none!important}}
+
+/* Restore the original deep professional purple/dark palette */
+:root{--navy:#0b0917!important;--navy2:#15102a!important;--card:#1a1530!important;--text:#f6f2ff!important;--muted:#c2b9d8!important;--cyan:#b69cff!important;--cyan2:#8b5cf6!important;--line:rgba(255,255,255,.09)!important}
+body{background:radial-gradient(ellipse at 78% 15%,rgba(139,92,246,.12),transparent 36%),#0b0917!important;color:#f6f2ff!important}
+.nav{background:rgba(11,9,23,.9)!important;border-bottom-color:rgba(255,255,255,.09)!important}
+.brand,.navlinks a{color:#f6f2ff!important}.navlinks a:hover,.navlinks a.active{color:#b69cff!important}
+.hero{background:linear-gradient(115deg,#0b0917 0%,#15102a 56%,#1b1430 100%)!important}
+.hero:before{background:radial-gradient(ellipse at 78% 38%,rgba(139,92,246,.2),transparent 44%),radial-gradient(ellipse at 36% 60%,rgba(182,156,255,.09),transparent 45%)!important}
+.hello{color:#cbbcff!important;border-color:rgba(182,156,255,.25)!important;background:rgba(139,92,246,.08)!important}
+.hero-copy h1 span:last-child{color:#f6f2ff!important;text-shadow:0 4px 28px rgba(182,156,255,.13)!important}
+.role{color:#f6f2ff!important}.role span{color:#b69cff!important}
+.hero-copy p{color:#c2b9d8!important}
+.social{color:#b69cff!important;border-color:rgba(182,156,255,.55)!important;background:transparent!important}
+.btn{background:linear-gradient(135deg,#b69cff,#8b5cf6)!important;color:#100a20!important}
+.btn.secondary{background:transparent!important;color:#f6f2ff!important;border:1px solid rgba(255,255,255,.14)!important}
+section:not(.hero){background:#0b0917!important;color:#f6f2ff!important}
+.section-title{color:#f6f2ff!important}.section-title span{color:#b69cff!important;text-shadow:0 0 24px rgba(182,156,255,.18)!important}
 </style>
 \n<style id="launch-ready-polish">
 /* Keep all social media icons visible, including networks whose profile links are not configured yet. */
