@@ -1317,7 +1317,7 @@ body{background:#050606!important;background-image:radial-gradient(ellipse at 12
         tag.textContent=name;
         tags.appendChild(tag);
       });
-      copy.append(titleRow,description,tags);
+      const demoLink=document.createElement('a');demoLink.className='showcase-link';demoLink.href='hanna-school-demo.html';demoLink.target='_blank';demoLink.rel='noopener noreferrer';demoLink.textContent='View Project & Use Demo ↗';copy.append(titleRow,description,tags,demoLink);
       card.append(art,copy);
       grid.appendChild(card);
     }
