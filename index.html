@@ -1184,12 +1184,13 @@ body{background:radial-gradient(ellipse at 12% 18%,rgba(139,92,246,.10),transpar
       if(form)form.style.display='block';
       if(ownerDialog && !ownerDialog.open)ownerDialog.showModal();
     }
+    // Owner login gesture works from either the animated hero name or the site brand.
     document.addEventListener('click',event=>{
-      const trigger=event.target.closest('.hero h1');
+      const trigger=event.target.closest('.hero h1, .brand');
       if(!trigger)return;
       ownerNameClicks++;
       clearTimeout(ownerClickReset);
-      ownerClickReset=setTimeout(()=>{ownerNameClicks=0;},5000);
+      ownerClickReset=setTimeout(()=>{ownerNameClicks=0;},7000);
       if(ownerNameClicks>=5){ownerNameClicks=0;clearTimeout(ownerClickReset);openOwnerLogin();}
     });
     document.getElementById('ownerLoginCancel').addEventListener('click',()=>ownerDialog.close());
