@@ -769,6 +769,16 @@ body{background:#f4f7fb!important;color:#111827!important}
 section:not(.hero){background:#fff;color:#111827}
 .section-title{color:#111827}.section-title span{color:#ed812b!important;text-shadow:none!important}
 @media(max-width:800px){.hero{grid-template-columns:1fr!important;min-height:auto!important;padding-top:112px!important}.hero-copy{order:1}.portrait-wrap{order:2!important;width:100%!important;max-width:360px!important;height:auto!important;margin:auto!important}.portrait{aspect-ratio:1/1.12!important}.portrait img{object-fit:contain!important}}
+
+/* Hero portrait: full subject visible, gentle side-to-side motion */
+.hero{overflow:visible!important}
+.portrait-wrap{overflow:visible!important;align-self:stretch!important;min-height:500px!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;animation:portrait-drift 7s ease-in-out infinite}
+.portrait{width:min(100%,520px)!important;height:clamp(430px,58vw,650px)!important;max-height:none!important;aspect-ratio:auto!important;overflow:visible!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;animation:portrait-sway 5.8s ease-in-out infinite}
+.portrait img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center bottom!important;display:block!important}
+@keyframes portrait-drift{0%,100%{transform:translateX(0)}50%{transform:translateX(-12px)}}
+@keyframes portrait-sway{0%,100%{transform:translateX(0) translateY(0)}25%{transform:translateX(-7px) translateY(-3px)}75%{transform:translateX(7px) translateY(1px)}}
+@media(max-width:800px){.portrait-wrap{min-height:360px!important;width:100%!important}.portrait{height:min(88vw,470px)!important;width:100%!important}.portrait img{object-fit:contain!important;object-position:center bottom!important}}
+@media(prefers-reduced-motion:reduce){.portrait-wrap,.portrait{animation:none!important}}
 </style>
 \n<style id="launch-ready-polish">
 /* Keep all social media icons visible, including networks whose profile links are not configured yet. */
