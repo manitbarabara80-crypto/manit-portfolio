@@ -6,10 +6,13 @@
   <meta name="theme-color" content="#09131e">
   <meta name="description" content="Interactive front-end showcase for the Hanna Secondary School management system. Uses fictional sample data and does not connect to a school database.">
   <title>Hanna Secondary School | Interactive Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
   <style>
-    :root{color-scheme:dark;--bg:#08111c;--surface:#101e2d;--surface-2:#15283a;--line:#2a4054;--text:#eef6fa;--muted:#a9bac5;--mint:#83e0c3;--blue:#85bbef;--warn:#ffd28a;--danger:#ff9f9f}
+    :root{color-scheme:dark;--bg:#0a0a09;--surface:rgba(22,20,17,.92);--surface-2:#211b13;--line:rgba(255,244,224,.16);--text:#f5f0e7;--muted:#c4bbad;--mint:#f4c876;--blue:#d4a24e;--gold:#f4c876;--warn:#f4d28e;--danger:#ffad98}
     *{box-sizing:border-box}
-    body{margin:0;background:radial-gradient(ellipse at 86% 0,rgba(60,129,130,.2),transparent 33%),var(--bg);color:var(--text);font:15px/1.55 Inter,"Segoe UI",Arial,sans-serif}
+    body{margin:0;background:radial-gradient(ellipse at 82% 10%,rgba(196,69,12,.12),transparent 35%),radial-gradient(ellipse at 12% 34%,rgba(212,162,78,.08),transparent 36%),var(--bg);color:var(--text);font:15px/1.55 Inter,"Segoe UI",Arial,sans-serif}
     button,input,select,textarea{font:inherit}
     button{cursor:pointer}
     .shell{width:min(1200px,calc(100% - 36px));margin:auto}
@@ -78,24 +81,69 @@
     @media(max-width:780px){.shell{width:min(100% - 28px,1200px)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-2{grid-template-columns:1fr}.hero{align-items:flex-start;flex-direction:column}.hero .button{align-self:flex-start}}
     @media(max-width:480px){.topbar{align-items:flex-start}.demo-badge{font-size:.6rem}.brand-mark{width:42px;height:42px}.stats{gap:8px}.stat{padding:13px}.stat strong{font-size:1.5rem}.panel{padding:14px}.field-grid,.feature-list{grid-template-columns:1fr}.view-heading{flex-direction:column}}
     @media print{body{background:#fff;color:#111}.topbar,.hero,.tabs,.notice,.foot,.button,.callout{display:none!important}.shell{width:100%}.panel,.stat{break-inside:avoid;background:#fff;color:#111}}
+    html{overflow-x:hidden}
+    body{overflow-x:hidden;font-family:Inter,"Segoe UI",Arial,sans-serif}
+    h1,h2,h3,h4{font-family:"Playfair Display",Georgia,serif}
+    .utility-bar{display:flex;justify-content:center;gap:26px;padding:6px 12px;background:linear-gradient(90deg,#a67c2e,#d4a24e 50%,#a67c2e);color:#171109;font-size:.73rem;font-weight:850;letter-spacing:.04em;text-align:center}
+    .topbar{position:sticky;top:0;z-index:20;padding:14px 0;border-bottom:1px solid var(--line);background:rgba(10,10,9,.88);backdrop-filter:blur(18px)}
+    .brand-mark{border:2px solid #f4c876;background:linear-gradient(140deg,#a67c2e,#f4c876);color:#171109}
+    .demo-badge{border-color:rgba(244,200,118,.4);background:rgba(212,162,78,.12);color:#f4d28e}
+    .hero{position:relative;isolation:isolate;width:100vw;min-height:min(76vh,760px);align-items:center;margin:0 calc(50% - 50vw);padding:clamp(82px,11vw,150px) max(22px,calc((100vw - 1200px)/2 + 20px)) 132px;border-bottom:1px solid rgba(244,200,118,.35);background:linear-gradient(90deg,rgba(8,7,5,.88),rgba(8,7,5,.56) 55%,rgba(8,7,5,.24)),url("assets/project-previews/hanna-campus.svg") center 48%/cover no-repeat}
+    .hero-copy{max-width:760px}
+    .eyebrow{color:#f4c876}
+    .hero h2{max-width:740px;margin:12px 0;font-size:clamp(2.8rem,6.5vw,5.5rem);font-weight:800;letter-spacing:-.04em;line-height:1.02;background:linear-gradient(135deg,#fff 8%,#f5e6d3 52%,#f4c876);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .hero p{max-width:650px;color:#f1eee8;font-size:clamp(1rem,1.7vw,1.2rem);line-height:1.8}
+    .hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px}
+    .hero-actions .button{min-height:48px;padding:12px 19px;border-radius:99px}
+    .button{border-radius:999px;background:rgba(20,18,14,.62);transition:transform .2s ease,border-color .2s ease,filter .2s ease}
+    .button:hover{border-color:#f4c876;background:rgba(212,162,78,.16);transform:translateY(-2px)}
+    .button.primary{background:linear-gradient(135deg,#c4450c,#e76f51);color:#fff;box-shadow:0 10px 28px rgba(196,69,12,.25)}
+    .reset-button{margin-top:18px}
+    .stats{position:relative;z-index:2;margin:-62px 0 28px;padding:15px;border:1px solid rgba(244,200,118,.3);border-radius:18px;background:rgba(18,16,13,.92);box-shadow:0 18px 48px rgba(0,0,0,.32);backdrop-filter:blur(18px)}
+    .stat,.panel{border-color:var(--line);background:linear-gradient(145deg,rgba(26,23,19,.96),rgba(15,14,12,.94));box-shadow:0 12px 32px rgba(0,0,0,.14)}
+    .stat span{color:#f4c876}
+    .tabs{position:sticky;top:76px;z-index:12;padding:9px;border:1px solid var(--line);border-radius:999px;background:rgba(13,12,10,.92);backdrop-filter:blur(18px)}
+    .tab{border-color:transparent;border-radius:999px;background:transparent;color:var(--muted);transition:color .2s,background .2s}
+    .tab:hover{color:var(--gold);background:rgba(212,162,78,.12)}
+    .tab[aria-selected="true"]{background:linear-gradient(135deg,#a67c2e,#f4c876);color:#171109}
+    .view-heading h3{font-size:clamp(1.7rem,3vw,2.4rem)}
+    .view-heading p{max-width:720px}
+    .panel{min-width:0;border-radius:18px}
+    .grid-2>*{min-width:0}
+    .table-wrap{max-width:100%}
+    .quick-actions .button{max-width:100%;white-space:normal}
+    .panel h4{font-family:"Playfair Display",Georgia,serif;font-size:1.18rem}
+    th{background:rgba(212,162,78,.12);color:#f4c876}
+    .callout{border-color:rgba(212,162,78,.35);background:rgba(212,162,78,.1);color:#f4d9a8}
+    .notice{border-color:rgba(117,165,128,.34);background:rgba(44,95,45,.16);color:#c6e4c5}
+    .foot{border-top-color:rgba(244,200,118,.28);color:var(--muted)}
+    .feature-list li{border-color:var(--line);background:rgba(255,255,255,.025)}
+    .feature-list li:before{color:#f4c876}
+    @media(max-width:780px){.hero{min-height:68vh;padding:78px 22px 112px;background-position:58% center}.stats{margin-top:-48px}.tabs{top:72px;border-radius:18px}.utility-bar{gap:5px;flex-direction:column;line-height:1.25}.topbar{padding:12px 0}}
+    @media(max-width:480px){.hero h2{font-size:clamp(2.55rem,13vw,4rem)}.hero-actions{align-items:flex-start;flex-direction:column}.hero-actions .button{width:100%}.stats{padding:9px}.tabs{padding:7px}.tab{padding:8px 11px}}
+    @media print{.utility-bar{display:none}.topbar{position:static;background:#fff;color:#111}.hero{width:auto;min-height:0;margin:0;padding:16px;background:#fff;color:#111}.hero h2{background:none;color:#111}.stats{margin:12px 0}.tabs{position:static;background:#fff}.panel,.stat{background:#fff;color:#111}}
   </style>
 </head>
 <body>
+  <div class="utility-bar"><span>Salamago Woreda · South Omo Zone</span><span>Grades 9–12 · South Ethiopia</span></div>
   <div class="shell">
     <header class="topbar">
       <div class="brand">
         <div class="brand-mark" aria-hidden="true">H</div>
-        <div><h1>Hanna Secondary School</h1><p>Salamago Woreda · South Omo Zone · Ethiopia</p></div>
+        <div><h1>Hanna Secondary School</h1><p>Student-first learning · South Omo, Ethiopia</p></div>
       </div>
-      <span class="demo-badge">INTERACTIVE FRONT-END DEMO</span>
+      <span class="demo-badge">INTERACTIVE SCHOOL DEMO</span>
     </header>
     <section class="hero" aria-labelledby="demoTitle">
-      <div>
-        <span class="eyebrow">Portfolio demonstration · fictional sample data</span>
-        <h2 id="demoTitle">Explore the school system</h2>
-        <p>Try sample workflows for admissions, student services, teaching, school management and education oversight.</p>
+      <div class="hero-copy">
+        <span class="eyebrow">Salamago Woreda · South Omo Zone · Ethiopia</span>
+        <h2 id="demoTitle">Hanna Secondary School</h2>
+        <p>Quality education for every student. Discover our school, explore learning and try sample workflows built to support students, teachers and families.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#schoolModules">Explore the school <span aria-hidden="true">→</span></a>
+        </div>
+        <button class="button reset-button" type="button" id="resetDemo">Reset demo data</button>
       </div>
-      <button class="button" type="button" id="resetDemo">Reset demo data</button>
     </section>
     <section class="stats" aria-label="Demo school summary">
       <article class="stat"><small>Active students</small><strong id="studentCount">0</strong><span>Sample records only</span></article>
@@ -103,7 +151,7 @@
       <article class="stat"><small>Present today</small><strong id="presentCount">0</strong><span>Sample attendance</span></article>
       <article class="stat"><small>Published results</small><strong id="publishedCount">0</strong><span>Director-approved</span></article>
     </section>
-    <nav class="tabs" role="tablist" aria-label="School system demo sections">
+    <nav class="tabs" id="schoolModules" role="tablist" aria-label="School system demo sections">
       <button class="tab" type="button" role="tab" aria-selected="true" data-tab="overview">Overview</button>
       <button class="tab" type="button" role="tab" aria-selected="false" data-tab="admissions">Admissions</button>
       <button class="tab" type="button" role="tab" aria-selected="false" data-tab="students">Students</button>

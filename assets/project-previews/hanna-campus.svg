@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Illustrative Hanna school campus</title>
+  <desc id="desc">A warm evening illustration of a secondary school campus in South Omo.</desc>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#131a1b"/>
+      <stop offset=".48" stop-color="#79452e"/>
+      <stop offset="1" stop-color="#d18a4a"/>
+    </linearGradient>
+    <linearGradient id="wall" x2="0" y2="1">
+      <stop stop-color="#f0d7a8"/>
+      <stop offset="1" stop-color="#a9784b"/>
+    </linearGradient>
+    <linearGradient id="walk" x2="0" y2="1">
+      <stop stop-color="#bd9568"/>
+      <stop offset="1" stop-color="#38251a"/>
+    </linearGradient>
+    <radialGradient id="sun">
+      <stop stop-color="#f6c875" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ef9b53" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <circle cx="1195" cy="205" r="290" fill="url(#sun)"/>
+  <circle cx="1195" cy="205" r="68" fill="#f3bf6b" opacity=".8"/>
+  <path d="M0 495 230 345l180 115 205-190 225 220 205-178 175 150 180-130 200 160v410H0Z" fill="#342b23" opacity=".74"/>
+  <path d="M0 570 220 470l170 82 250-120 210 123 210-104 200 93 170-93 170 104v345H0Z" fill="#3c4c36"/>
+  <path d="M0 700q245-126 490-38t486-4q300-100 624-12v254H0Z" fill="#25352b"/>
+  <g opacity=".95">
+    <path d="M260 575h1070v270H260z" fill="#7c573c"/>
+    <path d="M285 500h1020v72H285z" fill="#d9bd8f"/>
+    <path d="m220 510 565-188 565 188Z" fill="#272522"/>
+    <path d="m275 510 510-160 510 160Z" fill="#8f6947"/>
+    <path d="M315 596h960v230H315z" fill="url(#wall)"/>
+    <path d="M315 596h960v16H315z" fill="#f4e4c3"/>
+    <path d="M310 710h970v16H310z" fill="#815f43"/>
+    <path d="M310 824h970v22H310z" fill="#483a2d"/>
+    <g fill="#25303a" stroke="#ebd5ac" stroke-width="8">
+      <rect x="365" y="630" width="118" height="62" rx="4"/>
+      <rect x="535" y="630" width="118" height="62" rx="4"/>
+      <rect x="705" y="630" width="118" height="62" rx="4"/>
+      <rect x="875" y="630" width="118" height="62" rx="4"/>
+      <rect x="1045" y="630" width="118" height="62" rx="4"/>
+      <rect x="365" y="745" width="118" height="62" rx="4"/>
+      <rect x="535" y="745" width="118" height="62" rx="4"/>
+      <rect x="875" y="745" width="118" height="62" rx="4"/>
+      <rect x="1045" y="745" width="118" height="62" rx="4"/>
+    </g>
+    <path d="M705 846v-92q0-43 40-43t40 43v92Z" fill="#503929"/>
+    <path d="M785 318v-96" stroke="#e8d9bb" stroke-width="7"/>
+    <path d="M792 226h112v26h-112z" fill="#27804a"/>
+    <path d="M792 252h112v26h-112z" fill="#f2d164"/>
+    <path d="M792 278h112v26h-112z" fill="#c94b3a"/>
+    <circle cx="848" cy="265" r="13" fill="#3972aa"/>
+  </g>
+  <g fill="#17271d">
+    <path d="M80 690h28v160H80zM42 700q52-138 104 0v30H42z"/>
+    <path d="M1440 650h30v200h-30zM1388 670q67-171 134 0v34h-134z"/>
+    <path d="M130 650h25v180h-25zM95 666q48-120 96 0v25H95z"/>
+  </g>
+  <path d="M620 900 750 850h70l180 50Z" fill="url(#walk)"/>
+  <path d="M790 850v-90" stroke="#dfbd89" stroke-width="4" opacity=".65"/>
+  <path d="M0 860q320-44 622 6t978-5v39H0Z" fill="#171b17"/>
+</svg>
