@@ -899,6 +899,10 @@ body{background:#050606!important;background-image:radial-gradient(ellipse at 12
 @media(max-width:760px){#contact .contact-grid{grid-template-columns:1fr!important}#contact .contact-card{order:2}#contact .contact-form{order:1;padding:18px}#contact .contact-fields{grid-template-columns:1fr 1fr;gap:10px}.portrait{width:min(280px,78vw)!important}.projects-grid{max-width:100%!important}}
 @media(max-width:420px){#contact .contact-fields,#contact .contact-actions{grid-template-columns:1fr}#contact .contact-actions .btn{width:100%}}
 </style>
+
+<style id="manit-glitch-name-design">
+.name-intro{max-width:100%;overflow:visible!important}.name-animated{display:inline-block!important;position:relative!important;isolation:isolate;color:#f7f7f4!important;background:none!important;-webkit-text-fill-color:#f7f7f4!important;text-shadow:0 0 1px #fff,1px 0 #ff3c8e,-1px 0 #00f0ff!important;letter-spacing:.015em!important;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;font-weight:950!important;font-size:clamp(2rem,5.2vw,4.65rem)!important;line-height:1.08!important;overflow-wrap:anywhere;animation:manitGlitch 5.2s steps(1,end) infinite!important}.name-animated::before,.name-animated::after{content:attr(data-glitch)!important;position:absolute!important;inset:0!important;pointer-events:none!important;white-space:inherit!important;overflow:hidden!important}.name-animated::before{color:#00f0ff!important;-webkit-text-fill-color:#00f0ff!important;clip-path:inset(0 0 58% 0);transform:translate(-2px,0);opacity:.66;animation:manitGlitchA 3.8s steps(1,end) infinite}.name-animated::after{color:#ff3c8e!important;-webkit-text-fill-color:#ff3c8e!important;clip-path:inset(58% 0 0 0);transform:translate(2px,0);opacity:.6;animation:manitGlitchB 4.6s steps(1,end) infinite}.name-prefix{font-size:.52em!important;letter-spacing:.02em!important;color:#dfff36!important}.name-intro{cursor:pointer}.name-animated:hover{filter:brightness(1.18)}@keyframes manitGlitch{0%,92%,100%{transform:none;filter:none}93%{transform:translateX(2px);filter:hue-rotate(35deg)}94%{transform:translateX(-2px)}95%{transform:skewX(-2deg)}96%{transform:none}}@keyframes manitGlitchA{0%,90%,100%{transform:translate(-2px,0)}91%{transform:translate(-5px,-1px)}92%{transform:translate(3px,1px)}93%{transform:translate(-2px,0)}}@keyframes manitGlitchB{0%,88%,100%{transform:translate(2px,0)}89%{transform:translate(5px,1px)}90%{transform:translate(-3px,-1px)}91%{transform:translate(2px,0)}}@media(max-width:620px){.name-animated{font-size:clamp(1.8rem,8vw,3rem)!important;letter-spacing:-.035em!important}.name-intro{max-width:100%}}@media(prefers-reduced-motion:reduce){.name-animated,.name-animated:before,.name-animated:after{animation:none!important}}
+</style>
 </head>
 <body>
   <header class="nav" id="nav"><div class="wrap nav-inner">
@@ -912,7 +916,7 @@ body{background:#050606!important;background-image:radial-gradient(ellipse at 12
     <section class="hero wrap" id="home">
       <div class="hero-copy">
         <div class="hello">Hello, world! · Welcome to my portfolio</div>
-        <h1 class="reveal name-intro" aria-label="I’m Manit Barabara Tebligu"><span class="name-prefix">I’m </span><span class="name-animated" id="animatedName">Manit Barabara Tebligu</span></h1>
+        <h1 class="reveal name-intro" aria-label="I’m Manit Barabara Tebligu"><span class="name-prefix">I’m </span><span class="name-animated" id="animatedName" data-glitch="Manit Barabara Tebligu">Manit Barabara Tebligu</span></h1>
         <div class="role">I’m a <span id="typedRole" aria-live="off">Full-Stack Web Developer</span></div><div class="availability"><span class="availability-dot"></span> Open to internships, mentorship &amp; collaboration</div>
         <p>I’m a Computer Science and Engineering student and aspiring software engineer who builds responsive websites and practical full-stack solutions. I turn ideas into useful digital experiences with a focus on clean design, real-world problems, and continuous learning.</p>
         <div class="socials" aria-label="Social links">
@@ -1495,5 +1499,7 @@ body{background:#050606!important;background-image:radial-gradient(ellipse at 12
  });
 })();
 </script>
+
+<script id="sync-glitch-name-layer">(()=>{const el=document.getElementById('animatedName');if(!el)return;const sync=()=>el.setAttribute('data-glitch',el.textContent.trim());sync();new MutationObserver(sync).observe(el,{childList:true,characterData:true,subtree:true});})();</script>
 </body>
 </html>
