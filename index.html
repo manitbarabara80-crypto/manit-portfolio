@@ -1741,5 +1741,54 @@ body{color:#fffaff!important;background-color:#090713!important;background-image
 footer{background:#080610!important;color:#cfc3e2!important;border-color:rgba(212,186,255,.15)!important}footer a{color:#d4baff!important}.back-top{background:linear-gradient(135deg,#d4baff,#a477f2)!important;color:#170d29!important}
 ::selection{background:#b18af6!important;color:#10091b!important}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #f0d8a8!important;outline-offset:3px!important}
 </style>
+
+<style id="mobile-first-professional-fix">
+/* Smartphone-first readability, touch, spacing and overflow fixes */
+html{width:100%;max-width:100%;overflow-x:clip;scroll-padding-top:78px}body{width:100%;max-width:100%;overflow-x:clip;margin:0;-webkit-text-size-adjust:100%;text-size-adjust:100%}img,video,svg,canvas{max-width:100%}a,button,input,textarea,select{touch-action:manipulation}button,a,.btn,.showcase-link{min-height:44px}
+.wrap, .container,main{max-width:100%;box-sizing:border-box}
+@media(max-width:760px){
+ body{font-size:16px!important;line-height:1.65!important}
+ .wrap{width:min(100% - 32px,680px)!important;margin-inline:auto!important}
+ .nav{min-height:64px!important;padding:10px 16px!important;gap:10px!important}.brand{font-size:1rem!important;max-width:65vw!important}.navlinks{gap:8px!important}.navlinks a{font-size:.85rem!important;padding:9px 10px!important}
+ #home.hero{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:26px!important;width:100%!important;padding:104px 20px 46px!important;min-height:unset!important;border-radius:0 0 22px 22px!important;box-sizing:border-box!important}
+ #home .hero-copy{width:100%!important;max-width:620px!important;margin:0 auto!important;text-align:center!important;order:1!important}
+ #home .hello{max-width:100%!important;margin-inline:auto!important;font-size:.78rem!important;line-height:1.5!important;white-space:normal!important}
+ #home h1.name-intro{width:100%!important;margin:17px 0!important;font-size:clamp(2.15rem,9vw,3.6rem)!important;line-height:1.08!important;letter-spacing:-.045em!important;text-align:center!important;overflow-wrap:anywhere!important}
+ #home .name-prefix{font-size:clamp(.92rem,4vw,1.12rem)!important;line-height:1.4!important;margin-bottom:6px!important}
+ #home .name-animated{font-size:inherit!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}
+ #home .role{font-size:clamp(1rem,4.5vw,1.25rem)!important;line-height:1.55!important;margin:10px 0!important}
+ #home .hero-copy p{font-size:1rem!important;line-height:1.75!important;margin:14px auto!important;max-width:58ch!important}
+ #home .hero-actions{display:flex!important;flex-wrap:wrap!important;justify-content:center!important;gap:12px!important;margin:20px 0!important}
+ #home .hero-actions .btn{flex:1 1 145px!important;max-width:260px!important;padding:13px 16px!important;font-size:.92rem!important;white-space:normal!important}
+ #home .socials{display:flex!important;justify-content:center!important;flex-wrap:wrap!important;gap:10px!important}
+ #home .portrait-wrap{order:2!important;width:100%!important;max-width:100%!important;margin:0 auto!important;display:flex!important;align-items:center!important;justify-content:center!important}
+ #home .portrait{width:min(68vw,285px)!important;height:auto!important;aspect-ratio:1!important;margin-inline:auto!important}
+ #home .portrait img{width:100%!important;height:100%!important;object-fit:cover!important}
+ section:not(#home){padding-block:58px!important}
+ .section-title{font-size:clamp(1.8rem,7vw,2.55rem)!important;line-height:1.15!important;margin-bottom:30px!important;padding-inline:8px!important;text-align:center!important}
+ .section-kicker,.about-eyebrow,.mission-kicker{font-size:.72rem!important;line-height:1.5!important;text-align:center!important}
+ .about-grid,.about-layout,.services-grid,.skills-grid,.contact-grid,.proof-grid{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+ .about-copy p,.mission-copy p,.service p,.contact-card p{font-size:.97rem!important;line-height:1.8!important}
+ .service,.stack-group,.skill,.contact-card,.contact-form,.about-highlights>div,.about-facts>div{padding:20px!important;border-radius:16px!important;min-width:0!important}
+ .skills-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}.skill{padding:16px 12px!important;overflow-wrap:anywhere!important}.skill strong{font-size:.92rem!important}.skill small{font-size:.75rem!important}
+ .projects-grid.visual-projects{width:100%!important;grid-template-columns:minmax(0,1fr)!important;gap:20px!important;margin-inline:auto!important}
+ .showcase-card{width:100%!important;min-width:0!important;grid-template-columns:minmax(0,1fr)!important;border-radius:18px!important;overflow:hidden!important}
+ .live-screenshot-art,.showcase-art{width:100%!important;min-width:0!important;min-height:230px!important;height:auto!important;padding:12px!important;box-sizing:border-box!important;border-right:0!important;border-bottom:1px solid rgba(207,187,255,.14)!important}
+ .project-live-screenshot{width:100%!important;min-width:0!important;min-height:190px!important;height:auto!important;max-height:320px!important;object-fit:contain!important}
+ .screenshot-label{top:18px!important;left:18px!important;right:18px!important;padding:8px 10px!important;font-size:.57rem!important;gap:6px!important}
+ .screenshot-caption{left:18px!important;right:18px!important;bottom:18px!important;font-size:.65rem!important;padding:8px 10px!important}
+ .showcase-copy{padding:22px 19px!important;min-width:0!important;box-sizing:border-box!important}
+ .showcase-title{align-items:flex-start!important;gap:10px!important}.showcase-title h3{font-size:1.32rem!important;line-height:1.3!important;overflow-wrap:anywhere!important}
+ .showcase-copy>p{font-size:.94rem!important;line-height:1.78!important;margin:14px 0 18px!important}
+ .showcase-tags{gap:7px!important;margin-bottom:18px!important}.showcase-tags span{font-size:.7rem!important;padding:6px 9px!important}
+ .showcase-link{width:100%!important;box-sizing:border-box!important;min-height:48px!important;font-size:.9rem!important;padding:13px 14px!important}
+ .projects-intro{margin:0 auto 25px!important;padding-inline:8px!important;font-size:.95rem!important;line-height:1.75!important}
+ .project-note{font-size:.83rem!important;line-height:1.75!important;padding:15px!important}
+ .contact-form{width:100%!important;box-sizing:border-box!important}.contact-form input,.contact-form textarea,.contact-form select{width:100%!important;max-width:100%!important;min-height:48px!important;box-sizing:border-box!important;font-size:16px!important}.contact-form textarea{min-height:130px!important}
+ footer{padding:28px 16px!important;text-align:center!important}footer .wrap{display:flex!important;flex-direction:column!important;align-items:center!important;gap:12px!important}
+}
+@media(max-width:390px){.wrap{width:calc(100% - 24px)!important}#home.hero{padding-inline:14px!important}#home h1.name-intro{font-size:clamp(1.95rem,8.7vw,2.8rem)!important}.skills-grid{gap:9px!important}.skill{padding:13px 9px!important}.showcase-copy{padding:18px 15px!important}.showcase-title h3{font-size:1.2rem!important}.screenshot-label{font-size:.52rem!important}}
+@media(hover:none){.service:hover,.contact-card:hover,.showcase-card:hover{transform:none!important}}
+</style>
 </body>
 </html>
