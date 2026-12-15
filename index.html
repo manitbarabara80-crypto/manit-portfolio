@@ -744,6 +744,31 @@ footer{background:#080f1f!important;border-top-color:rgba(148,173,218,.16)!impor
 .profile-id-copy strong{display:block;font-size:.96rem}.profile-id-copy small{display:block;color:#c0c9c5;font-size:.75rem;line-height:1.4}
 @media(max-width:800px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:120px;gap:34px}.hero-copy{order:1}.portrait-wrap{order:2;justify-self:center;max-width:390px;width:88%;margin:0 auto 18px}.portrait{aspect-ratio:4/4.7}.profile-id-card{left:-12px;right:12px;bottom:18px}.hero-copy h1{font-size:clamp(2.4rem,10vw,4rem)}}
 @media(max-width:460px){.hero{padding-top:104px}.hero-copy h1 span:last-child{font-size:.78em}.profile-id-card{padding:12px}.profile-id-copy small{font-size:.68rem}.hero-copy .btn{margin:5px 5px 0 0}}
+
+/* Strong reference match: light blurred hero, left typography, right cutout-like portrait */
+body{background:#f4f7fb!important;color:#111827!important}
+.nav{background:rgba(255,255,255,.92)!important;border-bottom:1px solid #e5eaf1!important}
+.brand,.navlinks a{color:#182233!important}.navlinks a:hover,.navlinks a.active{color:#e87924!important}
+.hero{position:relative;min-height:650px!important;padding-top:105px!important;padding-bottom:48px!important;grid-template-columns:1.08fr .92fr!important;gap:20px!important;overflow:hidden;background:linear-gradient(105deg,#fff 0%,#f7fbff 45%,#dceaf5 100%);border-radius:0}
+.hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.86) 42%,rgba(199,225,241,.45) 100%),url('https://images.unsplash.com/photo-149 offices?auto=format&fit=crop&w=1600&q=80');background:radial-gradient(ellipse at 80% 35%,rgba(90,164,205,.25),transparent 45%),linear-gradient(120deg,#fff,#eaf4fb 60%,#d4e8f5)}
+.hello{display:block;border:0;background:transparent;padding:0;color:#293746!important;font-size:1rem!important;letter-spacing:0;text-transform:none}
+.hero-copy h1{font-size:clamp(2.5rem,5vw,4.4rem)!important;line-height:1.05!important;margin:8px 0 14px!important}
+.hero-copy h1 .name-prefix{display:inline!important;font-size:.34em!important;color:#17202b!important;letter-spacing:0!important}
+.hero-copy h1 span:last-child{display:block;color:#ed812b!important;-webkit-text-stroke:0!important;text-shadow:none!important;font-size:1em!important;letter-spacing:-.04em}
+.hero-copy h1 span:last-child:after{content:"";display:none}
+.role{color:#111827!important;font-size:clamp(1.1rem,2vw,1.4rem)!important}.role span{color:#ed812b!important}
+.hero-copy p{color:#374151!important;font-size:1rem!important;max-width:560px}
+.social{color:#17202b!important;border-color:#cbd5e1!important;background:#fff!important}
+.btn{background:#ed812b!important;color:#fff!important;border-radius:7px!important;box-shadow:none!important}
+.btn.secondary{background:#fff!important;color:#17202b!important;border:1px solid #cbd5e1!important}
+.portrait-wrap{max-width:none!important;width:100%;height:100%;align-self:end;padding:0!important;justify-self:end!important}
+.portrait-wrap:before{display:none!important}
+.portrait{width:min(100%,480px)!important;max-height:590px!important;aspect-ratio:4/5!important;border:0!important;padding:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important;align-self:end}
+.portrait img{width:100%!important;height:100%!important;border:0!important;border-radius:0!important;object-fit:contain!important;object-position:center bottom!important;background:transparent!important}
+.profile-id-card{display:none!important}
+section:not(.hero){background:#fff;color:#111827}
+.section-title{color:#111827}.section-title span{color:#ed812b!important;text-shadow:none!important}
+@media(max-width:800px){.hero{grid-template-columns:1fr!important;min-height:auto!important;padding-top:112px!important}.hero-copy{order:1}.portrait-wrap{order:2!important;width:100%!important;max-width:360px!important;height:auto!important;margin:auto!important}.portrait{aspect-ratio:1/1.12!important}.portrait img{object-fit:contain!important}}
 </style>
 \n<style id="launch-ready-polish">
 /* Keep all social media icons visible, including networks whose profile links are not configured yet. */
