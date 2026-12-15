@@ -1172,9 +1172,8 @@ body{background:radial-gradient(ellipse at 12% 18%,rgba(139,92,246,.10),transpar
   <script>
 
 
-    // Hidden owner access: click the main portfolio name five times within five seconds.
+    // Owner access: a single click on the portfolio name opens the sign-in dialog.
     const ownerDialog=document.getElementById('ownerLoginDialog');
-    let ownerNameClicks=0,ownerClickReset;
     function openOwnerLogin(){
       const status=document.getElementById('ownerLoginStatus');
       const success=document.getElementById('ownerLoginSuccess');
@@ -1184,15 +1183,14 @@ body{background:radial-gradient(ellipse at 12% 18%,rgba(139,92,246,.10),transpar
       if(form)form.style.display='block';
       if(ownerDialog && !ownerDialog.open)ownerDialog.showModal();
     }
-    // Owner login gesture works from either the animated hero name or the site brand.
-    document.addEventListener('click',event=>{
-      const trigger=event.target.closest('.hero h1, .brand');
-      if(!trigger)return;
-      ownerNameClicks++;
-      clearTimeout(ownerClickReset);
-      ownerClickReset=setTimeout(()=>{ownerNameClicks=0;},7000);
-      if(ownerNameClicks>=5){ownerNameClicks=0;clearTimeout(ownerClickReset);openOwnerLogin();}
-    });
+    const ownerNameTrigger=document.querySelector('.hero h1');
+    if(ownerNameTrigger){
+      ownerNameTrigger.style.cursor='pointer';
+      ownerNameTrigger.setAttribute('title','Click to open owner sign-in');
+      ownerNameTrigger.addEventListener('click',event=>{
+        event.preventDefault();event.stopPropagation();openOwnerLogin();
+      },true);
+    }
     document.getElementById('ownerLoginCancel').addEventListener('click',()=>ownerDialog.close());
     document.getElementById('ownerPasswordToggle').addEventListener('click',function(){const input=document.getElementById('ownerPassword');const showing=input.type==='password';input.type=showing?'text':'password';this.setAttribute('aria-label',showing?'Hide password':'Show password');this.setAttribute('aria-pressed',String(showing));this.title=showing?'Hide password':'Show password';this.innerHTML=showing?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.2A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a16 16 0 0 1-4 4.8M6.2 6.2C3.5 8 2 12 2 12s3.6 7 10 7a10 10 0 0 0 4-.8"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>';});
     const ownerSupabase=window.supabase.createClient('https://rufqfsrkvkgkssctqkte.supabase.co','sb_publishable_MRQAAZPzWBRC_QrNghztPg_EGzWg693');
