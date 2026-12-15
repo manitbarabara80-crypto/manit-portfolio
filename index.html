@@ -1168,7 +1168,39 @@ body{background:radial-gradient(ellipse at 12% 18%,rgba(139,92,246,.10),transpar
       <div class="admin-field full"><label>Social media &amp; contact links</label><p class="admin-help">Add any platform, edit its name or URL, or remove a link. Only links with a URL will appear on your public portfolio.</p><div id="socialLinkEditor" class="social-link-editor" aria-live="polite"></div><button type="button" class="admin-add-social" id="addSocialLink">+ Add social link</button><textarea id="aSocials" hidden aria-hidden="true"></textarea></div><div class="admin-field"><label for="aEmail">Contact email</label><input id="aEmail" type="email"></div><div class="admin-field"><label for="aPhone">Phone number</label><input id="aPhone"></div>
     </div><div class="admin-actions"><button class="save" type="submit">Save all website settings</button><button type="button" id="adminReload">Reload saved settings</button><button type="button" id="adminSignOut">Sign out</button></div><p class="admin-status" id="adminStatus" role="status"></p></form>
   </dialog>
-\n  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n  <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script></script>
+\n  <script>
+  // Independent owner-login trigger: runs before external libraries and the main app script.
+  (() => {
+    function showOwnerLogin() {
+      const dialog = document.getElementById('ownerLoginDialog');
+      if (!dialog) { alert('Owner sign-in window is missing. Please reload the portfolio.'); return; }
+      const status = document.getElementById('ownerLoginStatus');
+      const form = document.getElementById('ownerLoginForm');
+      const success = document.getElementById('ownerLoginSuccess');
+      if (status) status.textContent = '';
+      if (form) form.style.display = 'block';
+      if (success) success.style.display = 'none';
+      try {
+        if (typeof dialog.showModal === 'function') {
+          if (!dialog.open) dialog.showModal();
+        } else {
+          dialog.setAttribute('open', '');
+        }
+      } catch (error) {
+        dialog.setAttribute('open', '');
+      }
+    }
+    document.addEventListener('click', function (event) {
+      const trigger = event.target && event.target.closest
+        ? event.target.closest('#home h1, .hero h1, .brand')
+        : null;
+      if (!trigger) return;
+      event.preventDefault();
+      showOwnerLogin();
+    }, true);
+  })();
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>\n  <script src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script></script>
   <script>
 
 
