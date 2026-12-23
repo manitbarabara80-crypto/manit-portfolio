@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 700" role="img" aria-labelledby="title description">
+  <title id="title">Omo Kuraz Topoch Children Center project preview</title>
+  <desc id="description">An abstract green and gold illustration representing growth, faith, knowledge and community.</desc>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0c3833"/>
+      <stop offset=".62" stop-color="#145b4c"/>
+      <stop offset="1" stop-color="#21735c"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0d99e"/>
+      <stop offset="1" stop-color="#d8aa55"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="700" fill="url(#background)"/>
+  <circle cx="1000" cy="142" r="205" fill="#ffffff" opacity=".045"/>
+  <circle cx="1000" cy="142" r="145" fill="none" stroke="#f0d99e" stroke-opacity=".38" stroke-width="2"/>
+  <circle cx="1000" cy="142" r="98" fill="none" stroke="#f0d99e" stroke-opacity=".24" stroke-width="2"/>
+  <path d="M0 560c182-89 312-72 481-24s285 55 451-9 206-42 268-4v177H0z" fill="#081f20" opacity=".45"/>
+  <path d="M0 605c185-73 304-48 476-6s304 37 459-16 205-32 265-8v125H0z" fill="#d8aa55" opacity=".16"/>
+  <g fill="url(#gold)">
+    <path d="M146 488c45-46 93-58 146-41-34 2-67 16-96 42 39-20 77-24 115-10-47 8-82 31-105 70h-35c-12-24-20-45-25-61z"/>
+    <path d="M287 492c39-62 92-94 159-95-44 20-76 48-97 83 43-36 88-49 137-38-50 24-89 60-117 108h-59c-8-19-15-39-23-58z"/>
+    <path d="M456 496c19-53 56-94 110-123-25 34-40 68-45 102 26-45 64-73 116-84-33 38-52 82-58 132h-77c-16-9-31-18-46-27z"/>
+    <path d="M659 519c10-64 38-116 86-155-18 44-25 84-20 120 18-51 49-91 96-118-25 50-35 101-29 153h-85c-16 0-32 0-48 0z"/>
+  </g>
+  <g fill="#f3e5bf" opacity=".86">
+    <circle cx="842" cy="348" r="31"/>
+    <circle cx="925" cy="348" r="31"/>
+    <circle cx="1008" cy="348" r="31"/>
+    <path d="M790 453c4-48 24-73 52-73s48 25 52 73z"/>
+    <path d="M873 453c4-48 24-73 52-73s48 25 52 73z"/>
+    <path d="M956 453c4-48 24-73 52-73s48 25 52 73z"/>
+  </g>
+  <g fill="#fff">
+    <text x="94" y="185" font-family="Arial, sans-serif" font-size="21" font-weight="700" letter-spacing="5" opacity=".75">SOUTH OMO · ETHIOPIA</text>
+    <text x="94" y="270" font-family="Georgia, serif" font-size="48" font-weight="700">A place to grow,</text>
+    <text x="94" y="331" font-family="Georgia, serif" font-size="48" font-weight="700">learn and serve.</text>
+    <text x="96" y="386" font-family="Arial, sans-serif" font-size="20" letter-spacing="3" fill="#f0d99e">FAITH · KNOWLEDGE · TRANSFORMATION</text>
+  </g>
+</svg>
