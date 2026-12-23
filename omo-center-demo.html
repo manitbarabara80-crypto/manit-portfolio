@@ -4,123 +4,512 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102a2b">
-  <meta name="description" content="Static portfolio showcase for the bilingual Omo Kuraz No.1 Topoch Children Center website.">
-  <title>Omo Kuraz Topoch Children Center | Project Showcase</title>
+  <meta name="description" content="Omo Kuraz No.1 Topoch Children Center — faith, knowledge and community transformation.">
+  <title>Omo Kuraz No.1 Topoch Children Center</title>
   <style>
-    :root{color-scheme:light;--ink:#172b2a;--muted:#566966;--paper:#f5f4ec;--green:#145b4c;--green-dark:#0c3833;--gold:#d8aa55;--line:#dce4da}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Segoe UI",Arial,sans-serif}
-    a{color:inherit}
-    button{font:inherit}
-    .wrap{width:min(1120px,calc(100% - 40px));margin-inline:auto}
-    .topbar{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:20px 0}
-    .brand{display:flex;align-items:center;gap:12px;color:var(--green-dark);font-weight:850;line-height:1.2;text-decoration:none}
-    .brand-mark{display:grid;width:44px;height:44px;place-items:center;border:1px solid #e6ca8b;border-radius:14px;background:linear-gradient(140deg,#f1dfb2,#d8aa55);font-size:1.25rem}
-    .brand small{display:block;margin-top:4px;color:var(--muted);font-size:.67rem;font-weight:650;letter-spacing:.11em}
-    .top-actions{display:flex;align-items:center;gap:12px}
-    .language,.nav-link{padding:9px 13px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--green-dark);font-weight:750;text-decoration:none}
-    .language{cursor:pointer}
-    :focus-visible{outline:3px solid #bd7d1d;outline-offset:3px}
-    .hero{position:relative;overflow:hidden;padding:clamp(62px,10vw,112px) 0;background:radial-gradient(ellipse at 86% 30%,#477968 0,transparent 35%),linear-gradient(120deg,#0c3833,#145b4c 62%,#21735c);color:#fff}
-    .hero:after{position:absolute;right:-110px;bottom:-200px;width:480px;height:480px;border:1px solid #ffffff30;border-radius:50%;content:"";box-shadow:0 0 0 42px #ffffff0b,0 0 0 84px #ffffff08}
-    .hero-content{position:relative;z-index:1;max-width:780px}
-    .eyebrow{display:inline-flex;align-items:center;gap:9px;color:#f4d794;font-size:.73rem;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
-    .eyebrow:before{width:24px;height:2px;background:var(--gold);content:""}
-    h1{max-width:760px;margin:17px 0 12px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(2.6rem,7vw,5.25rem);letter-spacing:-.045em;line-height:1.03}
-    .lead{max-width:690px;margin:0;color:#e4efea;font-size:clamp(1rem,2vw,1.18rem)}
-    .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:27px}
-    .button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border:1px solid #ffffff66;border-radius:999px;color:#fff;font-weight:800;text-decoration:none;transition:transform .18s ease,background .18s ease}
-    .button:hover{transform:translateY(-2px);background:#ffffff18}
-    .button.primary{border-color:var(--gold);background:var(--gold);color:#1f2c23}
-    .motto{margin-top:42px;color:#f0dcad;font-size:.83rem;font-weight:750;letter-spacing:.08em}
-    main{padding:62px 0 72px}
-    .section-heading{max-width:720px;margin:0 auto 28px;text-align:center}
-    .section-heading p{margin:8px 0;color:var(--muted)}
-    h2{margin:0;color:var(--green-dark);font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.9rem,4vw,2.7rem);line-height:1.15}
-    .pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-    .pillar{min-height:210px;padding:24px;border:1px solid var(--line);border-radius:18px;background:#fff;box-shadow:0 14px 36px #183a2610}
-    .pillar-icon{display:grid;width:46px;height:46px;place-items:center;border-radius:14px;background:#e8f0e9;color:var(--green);font-size:1.25rem}
-    .pillar h3{margin:18px 0 7px;color:var(--green-dark);font-size:1.12rem}
-    .pillar p{margin:0;color:var(--muted);font-size:.93rem}
-    .mission{display:grid;grid-template-columns:.75fr 1.25fr;gap:28px;align-items:center;margin-top:22px;padding:clamp(22px,5vw,42px);border:1px solid #d5e0d5;border-radius:22px;background:#eaf0e8}
-    .mission-label{color:var(--green);font-size:.72rem;font-weight:900;letter-spacing:.14em;text-transform:uppercase}
-    .mission h2{margin-top:7px}
-    .mission p{margin:0;color:#354c45}
-    .note{margin-top:34px;padding:18px 20px;border-left:4px solid var(--gold);border-radius:0 12px 12px 0;background:#fff8e9;color:#574a30;font-size:.88rem}
-    footer{padding:21px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
-    .footer-inner{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-    @media(max-width:720px){.pillars{grid-template-columns:1fr}.pillar{min-height:0}.mission{grid-template-columns:1fr;gap:14px}.topbar{align-items:flex-start}.top-actions{flex-direction:column;align-items:flex-end;gap:7px}.brand{font-size:.86rem}}
-    @media(max-width:430px){.wrap{width:calc(100% - 28px)}.topbar{gap:9px}.brand-mark{width:38px;height:38px}.brand small{font-size:.58rem}.language,.nav-link{padding:7px 10px;font-size:.8rem}.hero{padding-block:58px}.hero-actions{flex-direction:column;align-items:stretch}.button{width:100%}main{padding-top:48px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.button{transition:none}}
+    :root {
+      color-scheme: light;
+      --ink: #172b2a;
+      --muted: #566966;
+      --paper: #f5f4ec;
+      --green: #145b4c;
+      --green-dark: #0c3833;
+      --gold: #d8aa55;
+      --line: #dce4da;
+      --white: #fff;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.65 "Segoe UI", Arial, sans-serif; }
+    a { color: inherit; }
+    button { color: inherit; font: inherit; }
+    :focus-visible { outline: 3px solid #bd7d1d; outline-offset: 3px; }
+    .wrap { width: min(1160px, calc(100% - 40px)); margin-inline: auto; }
+    .skip-link { position: fixed; z-index: 20; top: 10px; left: 10px; transform: translateY(-160%); padding: 10px 14px; border-radius: 8px; background: var(--white); color: var(--green-dark); }
+    .skip-link:focus { transform: translateY(0); }
+    .site-header { position: sticky; z-index: 10; top: 0; border-bottom: 1px solid #dce4da; background: #fffdf7ed; backdrop-filter: blur(14px); }
+    .topbar { position: relative; display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { display: flex; min-width: 230px; align-items: center; gap: 11px; color: var(--green-dark); font-size: .79rem; font-weight: 900; line-height: 1.15; text-decoration: none; }
+    .brand-mark { display: grid; width: 44px; height: 44px; flex: 0 0 44px; place-items: center; border: 1px solid #e6ca8b; border-radius: 14px; background: linear-gradient(140deg, #f1dfb2, var(--gold)); font: 800 1.2rem Georgia, serif; }
+    .brand small { display: block; margin-top: 5px; color: var(--muted); font-size: .59rem; font-weight: 750; letter-spacing: .12em; }
+    .header-actions { display: flex; align-items: center; gap: 15px; }
+    .site-nav { display: flex; align-items: center; gap: 17px; }
+    .site-nav a { color: #35544c; font-size: .82rem; font-weight: 750; text-decoration: none; }
+    .site-nav a:hover, .footer-link:hover { color: #9a6b1f; }
+    .language, .menu-toggle { min-height: 42px; padding: 8px 13px; border: 1px solid var(--line); border-radius: 999px; background: var(--white); color: var(--green-dark); font-weight: 800; cursor: pointer; }
+    .menu-toggle { display: none; }
+
+    .hero { position: relative; min-height: 620px; overflow: hidden; background: var(--green-dark); color: var(--white); }
+    .hero-slides, .hero-slide, .hero-shade { position: absolute; inset: 0; }
+    .hero-slide { overflow: hidden; opacity: 0; transition: opacity .8s ease; }
+    .hero-slide.is-active { opacity: 1; }
+    .hero-slide img { width: 100%; height: 100%; object-fit: cover; object-position: center; }
+    .hero-slide:nth-child(2) img { filter: hue-rotate(10deg) saturate(.9); transform: scale(1.035); }
+    .hero-slide:nth-child(3) img { filter: hue-rotate(-8deg) brightness(.92); transform: scale(1.065); }
+    .hero-shade { background: linear-gradient(90deg, #082622e8 0%, #0c3833bf 53%, #0c383340 100%); }
+    .hero-content { position: relative; z-index: 1; display: flex; min-height: 620px; flex-direction: column; justify-content: center; padding-block: 72px 92px; }
+    .eyebrow, .section-kicker { display: inline-flex; align-items: center; gap: 9px; color: #f4d794; font-size: .72rem; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow::before, .section-kicker::before { width: 24px; height: 2px; background: var(--gold); content: ""; }
+    .hero h1 { max-width: 790px; margin: 15px 0 13px; font: 700 clamp(2.6rem, 7vw, 5.3rem)/1.02 Georgia, "Times New Roman", serif; letter-spacing: -.045em; }
+    .hero-description { max-width: 680px; margin: 0; color: #e4efea; font-size: clamp(1.03rem, 2vw, 1.2rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 27px; }
+    .button { display: inline-flex; min-height: 48px; align-items: center; justify-content: center; gap: 8px; padding: 11px 18px; border: 1px solid #ffffff72; border-radius: 999px; color: var(--white); font-weight: 850; text-decoration: none; transition: transform .18s ease, background .18s ease; }
+    .button:hover { transform: translateY(-2px); background: #ffffff19; }
+    .button.primary { border-color: var(--gold); background: var(--gold); color: #1f2c23; }
+    .hero-motto { margin: 32px 0 0; color: #f0dcad; font-size: .78rem; font-weight: 850; letter-spacing: .13em; }
+    .slider-controls { position: absolute; z-index: 2; right: max(20px, calc((100% - 1160px) / 2)); bottom: 25px; display: flex; align-items: center; gap: 10px; }
+    .slider-arrow, .slide-dot { display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid #ffffff8a; border-radius: 50%; background: #102a2b70; color: var(--white); cursor: pointer; }
+    .slider-arrow:hover, .slide-dot:hover, .slide-dot[aria-current="true"] { border-color: var(--gold); background: var(--gold); color: #1f2c23; }
+    .slide-dot { width: 11px; height: 11px; padding: 0; border-color: #ffffffab; }
+
+    main { padding: 70px 0 78px; }
+    .section { margin-top: 76px; }
+    .section:first-child { margin-top: 0; }
+    .section-heading { max-width: 760px; margin: 0 auto 31px; text-align: center; }
+    .section-kicker { color: var(--green); }
+    .section-heading h2, .motto-title, .cta h2 { margin: 8px 0 0; color: var(--green-dark); font: 700 clamp(1.95rem, 4vw, 2.8rem)/1.12 Georgia, "Times New Roman", serif; letter-spacing: -.025em; }
+    .section-heading > p { margin: 10px 0 0; color: var(--muted); }
+    .motto-card { display: grid; grid-template-columns: .56fr 1.44fr; gap: 28px; align-items: center; padding: clamp(23px, 5vw, 42px); border: 1px solid #d5e0d5; border-radius: 22px; background: #eaf0e8; }
+    .motto-title { margin: 7px 0 0; }
+    blockquote { margin: 0; padding-left: 22px; border-left: 3px solid var(--gold); color: #354c45; font: 500 1.08rem/1.75 Georgia, "Times New Roman", serif; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: stretch; }
+    .about-art { position: relative; min-height: 320px; overflow: hidden; border-radius: 22px; background: var(--green-dark); }
+    .about-art img { width: 100%; height: 100%; min-height: 320px; object-fit: cover; }
+    .about-copy { display: flex; flex-direction: column; justify-content: center; }
+    .about-copy h3 { margin: 9px 0 12px; color: var(--green-dark); font: 700 clamp(1.55rem, 3vw, 2rem)/1.2 Georgia, serif; }
+    .about-copy p { margin: 0 0 13px; color: #3c534d; }
+    .about-copy p:last-child { margin-bottom: 0; }
+    .center-name { margin-top: 17px; color: var(--green); font-size: .76rem; font-weight: 900; letter-spacing: .13em; }
+    .two-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .info-card { padding: clamp(23px, 4vw, 34px); border: 1px solid var(--line); border-radius: 20px; background: var(--white); box-shadow: 0 14px 36px #183a260c; }
+    .card-icon { display: grid; width: 46px; height: 46px; place-items: center; border-radius: 14px; background: #e8f0e9; color: var(--green); font-size: 1.25rem; }
+    .info-card h3 { margin: 15px 0 12px; color: var(--green-dark); font: 700 1.4rem Georgia, serif; }
+    .info-card ul { display: grid; gap: 10px; margin: 0; padding-left: 19px; color: #435951; }
+    .info-card li::marker { color: var(--gold); }
+    .strategy-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 13px; }
+    .strategy-card { min-height: 188px; padding: 22px 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--white); }
+    .strategy-number { color: #af7928; font: 800 1.6rem Georgia, serif; }
+    .strategy-card p { margin: 14px 0 0; color: #35544c; font-weight: 750; line-height: 1.5; }
+    .values-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .value-card { display: flex; min-height: 112px; align-items: center; gap: 14px; padding: 19px; border: 1px solid var(--line); border-radius: 16px; background: var(--white); color: var(--green-dark); font-weight: 800; }
+    .value-icon { color: #b38338; font-size: 1.25rem; }
+    .empty-state { padding: clamp(25px, 5vw, 42px); border: 1px dashed #b9c9bd; border-radius: 20px; background: #fffdf7; text-align: center; }
+    .empty-state .card-icon { margin: 0 auto 13px; }
+    .empty-state h3 { margin: 0; color: var(--green-dark); font: 700 1.3rem Georgia, serif; }
+    .empty-state p { max-width: 610px; margin: 8px auto 0; color: var(--muted); }
+    .people-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+    .person-card { display: flex; min-height: 210px; gap: 20px; align-items: flex-start; padding: 26px; border: 1px solid var(--line); border-radius: 20px; background: var(--white); }
+    .person-avatar { display: grid; width: 58px; height: 58px; flex: 0 0 58px; place-items: center; border-radius: 50%; background: #e8f0e9; color: var(--green); font: 700 1.35rem Georgia, serif; }
+    .person-card h3 { margin: 2px 0 3px; color: var(--green-dark); font: 700 1.25rem Georgia, serif; }
+    .person-role { margin: 0; color: var(--green); font-weight: 800; }
+    .person-detail { margin: 11px 0 0; color: var(--muted); font-size: .91rem; }
+    .contact-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; }
+    .contact-card { padding: 25px; border: 1px solid var(--line); border-radius: 19px; background: var(--white); }
+    .contact-card h3 { margin: 0 0 13px; color: var(--green-dark); font: 700 1.25rem Georgia, serif; }
+    .contact-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; color: #435951; }
+    .social-link { display: inline-flex; min-height: 42px; align-items: center; gap: 10px; padding: 8px 14px; border: 1px solid #d9e2dd; border-radius: 999px; color: #1877f2; font-weight: 800; text-decoration: none; }
+    .social-link:hover { background: #f1f7ff; }
+    .facebook-mark { display: grid; width: 24px; height: 24px; place-items: center; border-radius: 50%; background: #1877f2; color: white; font: 900 1rem Arial, sans-serif; }
+    .cta { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; margin-top: 76px; padding: clamp(25px, 5vw, 42px); border-radius: 22px; background: linear-gradient(120deg, var(--green-dark), var(--green)); color: var(--white); }
+    .cta h2 { margin: 0; color: var(--white); }
+    .cta p { max-width: 700px; margin: 10px 0 0; color: #e0ece6; }
+    .cta .button { white-space: nowrap; }
+    .preview-note { margin-top: 30px; padding: 18px 20px; border-left: 4px solid var(--gold); border-radius: 0 12px 12px 0; background: #fff8e9; color: #574a30; font-size: .88rem; }
+    .preview-note strong { color: #3e3524; }
+    footer { padding: 24px 0; border-top: 1px solid var(--line); color: var(--muted); font-size: .83rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .footer-link { color: var(--green); font-weight: 800; text-decoration: none; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; clip-path: inset(50%); }
+
+    @media (max-width: 980px) {
+      .site-nav { gap: 10px; }
+      .site-nav a { font-size: .76rem; }
+      .brand { min-width: 200px; font-size: .72rem; }
+      .strategy-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 32px, 600px); }
+      .topbar { min-height: 70px; }
+      .brand { min-width: 0; }
+      .header-actions { gap: 8px; }
+      .menu-toggle { display: inline-flex; align-items: center; gap: 7px; }
+      .site-nav { position: absolute; top: calc(100% + 1px); right: 0; left: 0; display: none; align-items: stretch; flex-direction: column; gap: 0; padding: 9px 16px 14px; border: 1px solid var(--line); border-top: 0; border-radius: 0 0 16px 16px; background: #fffdf7; box-shadow: 0 14px 25px #142b2418; }
+      .site-nav.is-open { display: flex; }
+      .site-nav a { padding: 10px 4px; border-bottom: 1px solid #edf0e9; font-size: .9rem; }
+      .site-nav a:last-child { border-bottom: 0; }
+      .hero, .hero-content { min-height: 570px; }
+      .hero-content { padding-block: 58px 98px; }
+      .hero-shade { background: linear-gradient(90deg, #082622ed, #0c3833ba 72%, #0c38335c); }
+      main { padding-top: 54px; }
+      .section { margin-top: 58px; }
+      .motto-card, .about-grid, .two-cards, .contact-grid { grid-template-columns: 1fr; }
+      .motto-card { gap: 15px; }
+      .about-art, .about-art img { min-height: 250px; }
+      .strategy-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .values-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .people-grid { grid-template-columns: 1fr; }
+      .cta { grid-template-columns: 1fr; }
+      .cta .button { justify-self: start; }
+      .slider-controls { right: 16px; bottom: 18px; }
+    }
+    @media (max-width: 430px) {
+      .wrap { width: calc(100% - 28px); }
+      .brand { gap: 8px; font-size: .67rem; }
+      .brand-mark { width: 38px; height: 38px; flex-basis: 38px; border-radius: 12px; }
+      .brand small { font-size: .53rem; }
+      .language, .menu-toggle { min-height: 38px; padding: 7px 10px; font-size: .78rem; }
+      .menu-toggle .menu-word { display: none; }
+      .hero, .hero-content { min-height: 540px; }
+      .hero h1 { font-size: clamp(2.35rem, 12vw, 3.4rem); }
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .button { width: 100%; }
+      .strategy-grid, .values-grid { grid-template-columns: 1fr; }
+      .strategy-card { min-height: 0; }
+      .person-card { padding: 20px; }
+      .slide-dot { width: 9px; height: 9px; }
+      .slider-arrow { width: 36px; height: 36px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
-  <header class="wrap topbar">
-    <a class="brand" href="index.html#projects" aria-label="Return to Manit Barabara Tebligu portfolio">
-      <span class="brand-mark" aria-hidden="true">O</span>
-      <span>OMO KURAZ NO.1<br>TOPOCH CHILDREN CENTER<small>SOUTH OMO · ETHIOPIA</small></span>
-    </a>
-    <div class="top-actions">
-      <button class="language" id="languageToggle" type="button" aria-label="Switch to Amharic">አማርኛ</button>
-      <a class="nav-link" href="index.html#projects" data-en="Portfolio" data-am="ፖርትፎሊዮ">Portfolio</a>
+  <a class="skip-link" href="#main" data-en="Skip to content" data-am="ወደ ይዘቱ ይሂዱ">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a class="brand" href="#home" aria-label="Omo Kuraz No.1 Topoch Children Center">
+        <span class="brand-mark" aria-hidden="true">O</span>
+        <span><span data-en="OMO KURAZ NO.1" data-am="ኦሞ ኩራዝ ቁ-1">OMO KURAZ NO.1</span><br><span data-en="TOPOCH CHILDREN CENTER" data-am="ጦፖች ሕፃናት ማዕከል">TOPOCH CHILDREN CENTER</span><small data-en="SOUTH OMO · ETHIOPIA" data-am="ደቡብ ኦሞ · ኢትዮጵያ">SOUTH OMO · ETHIOPIA</small></span>
+      </a>
+      <div class="header-actions">
+        <nav class="site-nav" id="siteNav" aria-label="Main navigation">
+          <a href="#about" data-en="About" data-am="ማንነታችን">About</a>
+          <a href="#vision" data-en="Vision & Mission" data-am="ራዕይ እና ተልዕኮ">Vision & Mission</a>
+          <a href="#strategies" data-en="Strategies" data-am="ስልቶች">Strategies</a>
+          <a href="#values" data-en="Values" data-am="እሴቶች">Values</a>
+          <a href="#gallery" data-en="Gallery" data-am="የፎቶ ማዕከል">Gallery</a>
+          <a href="#news" data-en="News" data-am="ዜና">News</a>
+          <a href="#contact" data-en="Contact" data-am="ያግኙን">Contact</a>
+        </nav>
+        <button class="language" id="languageToggle" type="button" aria-label="Switch to Amharic">አማርኛ</button>
+        <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Open navigation" data-en-aria-label="Open navigation" data-am-aria-label="የዳሰሳ ምናሌን ይክፈቱ">
+          <span aria-hidden="true">☰</span><span class="menu-word" data-en="Menu" data-am="ምናሌ">Menu</span>
+        </button>
+      </div>
     </div>
   </header>
-  <section class="hero">
+
+  <section class="hero" id="home" aria-label="Welcome">
+    <div class="hero-slides" aria-hidden="true">
+      <div class="hero-slide is-active"><img src="assets/project-previews/omo-center.svg" alt=""></div>
+      <div class="hero-slide"><img src="assets/project-previews/omo-center.svg" alt=""></div>
+      <div class="hero-slide"><img src="assets/project-previews/omo-center.svg" alt=""></div>
+      <div class="hero-shade"></div>
+    </div>
     <div class="wrap hero-content">
-      <span class="eyebrow" data-en="A portfolio project · South Omo, Ethiopia" data-am="የፖርትፎሊዮ ፕሮጀክት · ደቡብ ኦሞ፣ ኢትዮጵያ">A portfolio project · South Omo, Ethiopia</span>
+      <span class="eyebrow" data-en="FAITH · KNOWLEDGE · TRANSFORMATION" data-am="እምነት · እውቀት · ለውጥ">FAITH · KNOWLEDGE · TRANSFORMATION</span>
       <h1 data-en="Omo Kuraz No.1 Topoch Children Center" data-am="ኦሞ ኩራዝ ቁ-1 ጦፖች ሕፃናት ማዕከል">Omo Kuraz No.1 Topoch Children Center</h1>
-      <p class="lead" data-en="A place to grow, learn and serve. This bilingual website shares the center’s vision, mission and commitment to children, faith, knowledge and community transformation." data-am="የማደግ፣ የመማርና የማገልገል ማዕከል። ይህ በሁለት ቋንቋ የተዘጋጀ ድረገጽ የማዕከሉን ራዕይ፣ ተልዕኮ እና ለሕፃናት፣ ለእምነት፣ ለእውቀትና ለማህበረሰብ ለውጥ ያለውን ቁርጠኝነት ያቀርባል።">A place to grow, learn and serve. This bilingual website shares the center’s vision, mission and commitment to children, faith, knowledge and community transformation.</p>
+      <p class="hero-description" id="heroDescription" data-en="And you made their children as great in number as the stars of heaven..." data-am="ልጆቻቸውንም እንደ ሰማይ ከዋክብት አበዛሃቸው፤">And you made their children as great in number as the stars of heaven...</p>
       <div class="hero-actions">
-        <a class="button primary" href="#purpose" data-en="Explore the purpose" data-am="ዓላማውን ይወቁ">Explore the purpose <span aria-hidden="true">→</span></a>
-        <a class="button" href="index.html#projects" data-en="Back to portfolio" data-am="ወደ ፖርትፎሊዮ ተመለስ">Back to portfolio</a>
+        <a class="button primary" href="#strategies"><span data-en="Our Programs" data-am="የእኛ ፕሮግራሞች">Our Programs</span><span aria-hidden="true">↗</span></a>
+        <a class="button" href="#about" data-en="Learn About Us" data-am="ስለ እኛ ይወቁ">Learn About Us</a>
       </div>
-      <p class="motto" data-en="FAITH · KNOWLEDGE · TRANSFORMATION" data-am="እምነት · እውቀት · ለውጥ">FAITH · KNOWLEDGE · TRANSFORMATION</p>
+      <p class="hero-motto" data-en="Holistic growth · Spiritual formation · Community impact" data-am="ሁለንተናዊ እድገት · መንፈሳዊ ግንባታ · የማህበረሰብ ተፅዕኖ">Holistic growth · Spiritual formation · Community impact</p>
+    </div>
+    <div class="slider-controls" aria-label="Homepage slides">
+      <button class="slider-arrow" id="previousSlide" type="button" aria-label="Previous slide" data-en-aria-label="Previous slide" data-am-aria-label="ያለፈው ስላይድ">‹</button>
+      <button class="slide-dot" type="button" data-slide="0" aria-current="true" aria-label="Show slide 1" data-en-aria-label="Show slide 1" data-am-aria-label="ስላይድ 1 አሳይ"></button>
+      <button class="slide-dot" type="button" data-slide="1" aria-current="false" aria-label="Show slide 2" data-en-aria-label="Show slide 2" data-am-aria-label="ስላይድ 2 አሳይ"></button>
+      <button class="slide-dot" type="button" data-slide="2" aria-current="false" aria-label="Show slide 3" data-en-aria-label="Show slide 3" data-am-aria-label="ስላይድ 3 አሳይ"></button>
+      <button class="slider-arrow" id="nextSlide" type="button" aria-label="Next slide" data-en-aria-label="Next slide" data-am-aria-label="ቀጣዩ ስላይድ">›</button>
     </div>
   </section>
-  <main class="wrap" id="purpose">
-    <div class="section-heading">
-      <h2 data-en="A foundation for a brighter future" data-am="ለብሩህ ወደፊት መሠረት">A foundation for a brighter future</h2>
-      <p data-en="The project presents the center’s purpose through a clear, welcoming and mobile-friendly experience." data-am="ይህ ፕሮጀክት የማዕከሉን ዓላማ ግልጽ፣ አቀባበል ያለውና ለሞባይል የሚስማማ በሆነ መልኩ ያቀርባል።">The project presents the center’s purpose through a clear, welcoming and mobile-friendly experience.</p>
-    </div>
-    <section class="pillars" aria-label="Center themes">
-      <article class="pillar">
-        <span class="pillar-icon" aria-hidden="true">✦</span>
-        <h3 data-en="Holistic growth" data-am="ሁለንተናዊ እድገት">Holistic growth</h3>
-        <p data-en="Encouraging children to grow in knowledge, character and purpose." data-am="ሕፃናት በእውቀት፣ በባህሪና በዓላማ እንዲያድጉ ማበረታታት።">Encouraging children to grow in knowledge, character and purpose.</p>
-      </article>
-      <article class="pillar">
-        <span class="pillar-icon" aria-hidden="true">◎</span>
-        <h3 data-en="Faith and knowledge" data-am="እምነትና እውቀት">Faith and knowledge</h3>
-        <p data-en="Sharing a vision rooted in faith, learning and service." data-am="በእምነት፣ በትምህርትና በአገልግሎት ላይ የተመሠረተ ራዕይን ማቅረብ።">Sharing a vision rooted in faith, learning and service.</p>
-      </article>
-      <article class="pillar">
-        <span class="pillar-icon" aria-hidden="true">↗</span>
-        <h3 data-en="Community transformation" data-am="የማህበረሰብ ለውጥ">Community transformation</h3>
-        <p data-en="Helping children prepare to contribute positively to their communities." data-am="ሕፃናት ለማህበረሰባቸው አዎንታዊ አስተዋጽኦ እንዲያደርጉ ማዘጋጀት።">Helping children prepare to contribute positively to their communities.</p>
-      </article>
+
+  <main class="wrap" id="main">
+    <section class="section" id="motto">
+      <div class="motto-card">
+        <div><span class="section-kicker" data-en="OUR MOTTO" data-am="መሪ ቃላችን">OUR MOTTO</span><h2 class="motto-title" data-en="Nehemiah 9:23" data-am="ነህምያ 9:23">Nehemiah 9:23</h2></div>
+        <blockquote data-en="And you made their children as great in number as the stars of heaven, and took them into the land, of which you had said to their fathers that they were to go in and take it for themselves." data-am="ልጆቻቸውንም እንደ ሰማይ ከዋክብት አበዛሃቸው፤ ወደ አባቶቻቸውም ትወርስ ዘንድ በነገርሃቸው ምድር አገባሃቸው።">And you made their children as great in number as the stars of heaven, and took them into the land, of which you had said to their fathers that they were to go in and take it for themselves.</blockquote>
+      </div>
     </section>
-    <section class="mission">
-      <div><span class="mission-label" data-en="Our purpose" data-am="ዓላማችን">Our purpose</span><h2 data-en="Growing, learning, serving." data-am="ማደግ፣ መማር፣ ማገልገል።">Growing, learning, serving.</h2></div>
-      <p data-en="The center’s website introduces its vision and mission, highlights its values and strategies, and gives visitors a way to learn about its work. This portfolio page is a static presentation of that project." data-am="የማዕከሉ ድረገጽ ራዕዩንና ተልዕኮውን ያስተዋውቃል፣ እሴቶቹንና ስልቶቹን ያቀርባል፣ ጎብኚዎችም ስለ ሥራው እንዲያውቁ ያግዛል። ይህ የፖርትፎሊዮ ገጽ የፕሮጀክቱ ቋሚ ማሳያ ነው።">The center’s website introduces its vision and mission, highlights its values and strategies, and gives visitors a way to learn about its work. This portfolio page is a static presentation of that project.</p>
+
+    <section class="section" id="about">
+      <div class="section-heading">
+        <span class="section-kicker" data-en="WHO WE ARE" data-am="ማንነታችን">WHO WE ARE</span>
+        <h2 data-en="A place to grow, learn and serve." data-am="የማደግ፣ የመማርና የማገልገል ማዕከል።">A place to grow, learn and serve.</h2>
+        <p data-en="Our purpose is to help children become equipped, grounded and ready to make a positive difference." data-am="ልጆች የታጠቁ፣ በመሠረት የጸኑ እና አዎንታዊ ለውጥ ለማምጣት የተዘጋጁ እንዲሆኑ ማገዝ ዓላማችን ነው።">Our purpose is to help children become equipped, grounded and ready to make a positive difference.</p>
+      </div>
+      <div class="about-grid">
+        <div class="about-art"><img src="assets/project-previews/omo-center.svg" alt="Abstract green and gold illustration representing growth, faith, knowledge and community"></div>
+        <div class="about-copy">
+          <span class="section-kicker" data-en="OMO KURAZ · TOPOCH" data-am="ኦሞ ኩራዝ · ጦፖች">OMO KURAZ · TOPOCH</span>
+          <h3 data-en="Children at the heart of community transformation." data-am="በማህበረሰብ ለውጥ ማዕከል ያሉ ልጆች።">Children at the heart of community transformation.</h3>
+          <p data-en="Omo Kuraz No.1 Topoch Children Center is committed to the holistic development of children — nurturing psychological, physical and spiritual growth while equipping them with knowledge and expertise to serve others." data-am="ማዕከሉ የልጆችን ሥነ-ልቦናዊ፣ አካላዊ እና መንፈሳዊ እድገት በማጠናከር፣ ሌሎችን ለማገልገል በእውቀትና በችሎታ ለማብቃት ይሰራል።">Omo Kuraz No.1 Topoch Children Center is committed to the holistic development of children — nurturing psychological, physical and spiritual growth while equipping them with knowledge and expertise to serve others.</p>
+          <p data-en="We believe children can become catalysts for lasting change in their communities and messengers of the Gospel to the world." data-am="ልጆች በማህበረሰባቸው ዘላቂ ለውጥ የሚያመጡና ወንጌልን ለዓለም የሚያደርሱ ሊሆኑ እንደሚችሉ እናምናለን።">We believe children can become catalysts for lasting change in their communities and messengers of the Gospel to the world.</p>
+          <span class="center-name" data-en="OMO KURAZ NO.1 TOPOCH · CHILDREN CENTER" data-am="ኦሞ ኩራዝ ቁ-1 ጦፖች · ሕፃናት ማዕከል">OMO KURAZ NO.1 TOPOCH · CHILDREN CENTER</span>
+        </div>
+      </div>
     </section>
-    <aside class="note"><strong data-en="Static preview:" data-am="ቋሚ ማሳያ፦">Static preview:</strong> <span data-en="This GitHub Pages showcase does not connect to the center’s live MySQL database or manager panel. The full PHP/MySQL website remains on XAMPP and needs PHP-capable hosting to be available online." data-am="ይህ የGitHub Pages ማሳያ ከማዕከሉ የቀጥታ MySQL ዳታቤዝ ወይም የአስተዳዳሪ ፓነል ጋር አይገናኝም። ሙሉው የPHP/MySQL ድረገጽ በXAMPP ላይ ነው፤ በመስመር ላይ ለማቅረብ PHP የሚደግፍ ማስተናገጃ ያስፈልገዋል።">This GitHub Pages showcase does not connect to the center’s live MySQL database or manager panel. The full PHP/MySQL website remains on XAMPP and needs PHP-capable hosting to be available online.</span></aside>
+
+    <section class="section" id="vision">
+      <div class="section-heading">
+        <span class="section-kicker" data-en="OUR DIRECTION" data-am="አቅጣጫችን">OUR DIRECTION</span>
+        <h2 data-en="Vision & Mission" data-am="ራዕይ እና ተልዕኮ">Vision & Mission</h2>
+        <p data-en="The future we work toward and the commitments that guide our service." data-am="የምንሰራበት የወደፊት ራዕይ እና አገልግሎታችንን የሚመሩ ቁርጠኝነቶች።">The future we work toward and the commitments that guide our service.</p>
+      </div>
+      <div class="two-cards">
+        <article class="info-card">
+          <span class="card-icon" aria-hidden="true">◉</span>
+          <h3 data-en="Our Vision" data-am="ራዕያችን">Our Vision</h3>
+          <ul>
+            <li data-en="To see children who pass through the center emerge as catalysts for radical, holistic transformation within their communities." data-am="በማዕከሉ የሚያልፉ ሕፃናት በማህበረሰባቸው ውስጥ ለሁለንተናዊ ለውጥ አነሳሽ ሆነው እንዲወጡ ማየት።">To see children who pass through the center emerge as catalysts for radical, holistic transformation within their communities.</li>
+            <li data-en="Working to equip children with advanced knowledge and expertise to serve their nation and the world." data-am="ሕፃናት ሀገራቸውንና ዓለምን ለማገልገል በላቀ ዕውቀትና ሙያ እንዲታጠቁ ማድረግ።">Working to equip children with advanced knowledge and expertise to serve their nation and the world.</li>
+            <li data-en="Empowering children to become a generation that proclaims the Gospel to their communities and to the entire world." data-am="ሕፃናት ወንጌልን ለማህበረሰባቸውና ለዓለም ሁሉ የሚያውጁ ትውልድ እንዲሆኑ ማብቃት።">Empowering children to become a generation that proclaims the Gospel to their communities and to the entire world.</li>
+          </ul>
+        </article>
+        <article class="info-card">
+          <span class="card-icon" aria-hidden="true">✦</span>
+          <h3 data-en="Our Mission" data-am="ተልዕኮአችን">Our Mission</h3>
+          <ul>
+            <li data-en="Ensuring their holistic development across psychological, physical, and spiritual dimensions." data-am="ስነ-ልቦናዊ፣ አካላዊ እና መንፈሳዊ እድገታቸውን በሁሉም ልኬቶች ማረጋገጥ።">Ensuring their holistic development across psychological, physical, and spiritual dimensions.</li>
+            <li data-en="Providing comprehensive, holistic services within the center to empower them to become catalysts for community transformation." data-am="ሕፃናት ለማህበረሰብ ለውጥ አነሳሽ እንዲሆኑ በማዕከሉ ውስጥ አጠቃላይና ሁለንተናዊ አገልግሎቶችን መስጠት።">Providing comprehensive, holistic services within the center to empower them to become catalysts for community transformation.</li>
+            <li data-en="Reaching unevangelized areas of the Salamago people with the Gospel through children, while nurturing the children to become fully devoted disciples of Christ." data-am="ወንጌል ባልደረሰባቸው የሳላማጎ ሕዝቦች አካባቢዎች ወንጌልን በሕፃናት በኩል ማድረስ፤ ሕፃናቱንም ለክርስቶስ ሙሉ በሙሉ የተሰጡ ደቀ መዛሙርት እንዲሆኑ ማሳደግ።">Reaching unevangelized areas of the Salamago people with the Gospel through children, while nurturing the children to become fully devoted disciples of Christ.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="strategies">
+      <div class="section-heading">
+        <span class="section-kicker" data-en="OUR APPROACH" data-am="አቀራረባችን">OUR APPROACH</span>
+        <h2 data-en="Our Strategies" data-am="ስልቶች">Our Strategies</h2>
+        <p data-en="Five practical priorities that help us put our mission into action." data-am="ተልዕኮአችንን በተግባር ለማስፈጸም የሚረዱ አምስት ቅድሚያ ተግባራት።">Five practical priorities that help us put our mission into action.</p>
+      </div>
+      <div class="strategy-grid">
+        <article class="strategy-card"><span class="strategy-number">01</span><p data-en="Establishing fasting and prayer groups" data-am="የጾምና የጸሎት ቡድኖችን ማቋቋም">Establishing fasting and prayer groups</p></article>
+        <article class="strategy-card"><span class="strategy-number">02</span><p data-en="Deploying native citizens and language communicators (translators)" data-am="የአገር ተወላጆችንና የቋንቋ አስተርጓሚዎችን ማሰማራት">Deploying native citizens and language communicators (translators)</p></article>
+        <article class="strategy-card"><span class="strategy-number">03</span><p data-en="Building a gospel mission training institution" data-am="የወንጌል ተልዕኮ ስልጠና ተቋም መገንባት">Building a gospel mission training institution</p></article>
+        <article class="strategy-card"><span class="strategy-number">04</span><p data-en="Working in partnership with churches" data-am="ከአብያተ ክርስቲያናት ጋር በትብብር መስራት">Working in partnership with churches</p></article>
+        <article class="strategy-card"><span class="strategy-number">05</span><p data-en="Business as Mission and professional ministry (vocational mission)" data-am="ንግድን እንደ ተልዕኮ እና ሙያዊ አገልግሎት (የሙያ ተልዕኮ) ማከናወን">Business as Mission and professional ministry (vocational mission)</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="values">
+      <div class="section-heading">
+        <span class="section-kicker" data-en="WHAT GUIDES US" data-am="የሚመሩን መርሆዎች">WHAT GUIDES US</span>
+        <h2 data-en="Our Core Values" data-am="እሴቶች">Our Core Values</h2>
+        <p data-en="The convictions that shape our character, decisions and spiritual life." data-am="ባህሪያችንን፣ ውሳኔዎቻችንንና መንፈሳዊ ሕይወታችንን የሚቀርጹ እምነቶች።">The convictions that shape our character, decisions and spiritual life.</p>
+      </div>
+      <div class="values-grid">
+        <div class="value-card"><span class="value-icon" aria-hidden="true">✧</span><span data-en="Personal devotion with God" data-am="ከእግዚአብሔር ጋር የግል ግንኙነት መያዝ">Personal devotion with God</span></div>
+        <div class="value-card"><span class="value-icon" aria-hidden="true">✧</span><span data-en="Passion for the kingdom of God" data-am="ለእግዚአብሔር መንግሥት ቁርጠኛ የመሆን ፍላጎት">Passion for the kingdom of God</span></div>
+        <div class="value-card"><span class="value-icon" aria-hidden="true">✧</span><span data-en="Disciple character" data-am="ደቀ መዝሙር ባህሪ">Disciple character</span></div>
+        <div class="value-card"><span class="value-icon" aria-hidden="true">✧</span><span data-en="Diligence" data-am="ትጋት">Diligence</span></div>
+        <div class="value-card"><span class="value-icon" aria-hidden="true">✧</span><span data-en="Excellence" data-am="ልቀት">Excellence</span></div>
+        <div class="value-card"><span class="value-icon" aria-hidden="true">✧</span><span data-en="Our Commitment to Spiritual Life" data-am="ለመንፈሳዊ ሕይወት ያለን ቁርጠኝነት">Our Commitment to Spiritual Life</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="gallery">
+      <div class="section-heading">
+        <span class="section-kicker" data-en="MOMENTS AT OUR CENTER" data-am="በማዕከላችን ያሉ ትዝታዎች">MOMENTS AT OUR CENTER</span>
+        <h2 data-en="Photo Gallery" data-am="የፎቶ ማዕከል">Photo Gallery</h2>
+        <p data-en="Explore activities, learning moments and community life at the center." data-am="በማዕከሉ የሚካሄዱ ተግባራትን፣ የትምህርት ጊዜያትንና የማህበረሰብ ሕይወትን ይመልከቱ።">Explore activities, learning moments and community life at the center.</p>
+      </div>
+      <div class="empty-state">
+        <span class="card-icon" aria-hidden="true">▧</span>
+        <h3 data-en="Gallery photos will appear here when a manager adds them." data-am="አስተዳዳሪው ፎቶዎችን ሲጨምር የጋለሪ ፎቶዎች እዚህ ይታያሉ።">Gallery photos will appear here when a manager adds them.</h3>
+        <p data-en="This public preview uses approved abstract artwork only; private uploads from the local site are not included." data-am="ይህ ይፋዊ ማሳያ የተፈቀደ ረቂቅ ስዕል ብቻ ይጠቀማል፤ ከአካባቢው ድረገጽ የተጫኑ የግል ፎቶዎች አልተካተቱም።">This public preview uses approved abstract artwork only; private uploads from the local site are not included.</p>
+      </div>
+    </section>
+
+    <section class="section" id="news">
+      <div class="section-heading">
+        <span class="section-kicker" data-en="UPDATES FROM THE CENTER" data-am="ከማዕከሉ የሚመጡ ወቅታዊ ዜናዎች">UPDATES FROM THE CENTER</span>
+        <h2 data-en="Latest News & Stories" data-am="የቅርብ ጊዜ ዜናዎችና ታሪኮች">Latest News & Stories</h2>
+        <p data-en="News, announcements and stories about the work of the center." data-am="ስለ ማዕከሉ ሥራ ዜናዎች፣ ማስታወቂያዎችና ታሪኮች።">News, announcements and stories about the work of the center.</p>
+      </div>
+      <div class="empty-state">
+        <span class="card-icon" aria-hidden="true">▤</span>
+        <h3 data-en="News and announcements will appear here when a manager publishes them." data-am="አስተዳዳሪው ዜናና ማስታወቂያ ሲያትም እዚህ ይታያሉ።">News and announcements will appear here when a manager publishes them.</h3>
+      </div>
+    </section>
+
+    <section class="section" id="leadership">
+      <div class="section-heading">
+        <span class="section-kicker" data-en="PEOPLE BEHIND THE MINISTRY" data-am="የአገልግሎቱ መሪዎች">PEOPLE BEHIND THE MINISTRY</span>
+        <h2 data-en="Leadership & Vision" data-am="አመራር እና ራዕይ">Leadership & Vision</h2>
+      </div>
+      <div class="people-grid">
+        <article class="person-card">
+          <span class="person-avatar" aria-hidden="true">F</span>
+          <div>
+            <h3 data-en="Founder" data-am="መስራች">Founder</h3>
+            <p class="person-role" data-en="Founder & Vision Leader" data-am="መስራች እና የራዕይ መሪ">Founder & Vision Leader</p>
+            <p class="person-detail" data-en="The founder profile and ministry story can be updated from the manager panel." data-am="የመስራቹ መገለጫና የአገልግሎቱ ታሪክ በአስተዳዳሪው ፓነል ሊዘመን ይችላል።">The founder profile and ministry story can be updated from the manager panel.</p>
+          </div>
+        </article>
+        <article class="person-card">
+          <span class="person-avatar" aria-hidden="true">O</span>
+          <div>
+            <h3 data-en="Center Manager" data-am="የማዕከሉ አስተዳዳሪ">Center Manager</h3>
+            <p class="person-role" data-en="Children Center Manager" data-am="የሕፃናት ማዕከል አስተዳዳሪ">Children Center Manager</p>
+            <p class="person-detail" data-en="Visionary · Innovator" data-am="ራዕይ አመንጪ · ፈጠራ አስተዋዋቂ">Visionary · Innovator</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="section-heading">
+        <span class="section-kicker" data-en="GET IN TOUCH" data-am="ያግኙን">GET IN TOUCH</span>
+        <h2 data-en="Contact" data-am="ያግኙን">Contact</h2>
+      </div>
+      <div class="contact-grid">
+        <div class="contact-card">
+          <h3 data-en="Contact details" data-am="የመገኛ አድራሻ">Contact details</h3>
+          <ul class="contact-list">
+            <li><strong data-en="Phone:" data-am="ስልክ፦">Phone:</strong> <span data-en="update from Manager" data-am="ከአስተዳዳሪው ያዘምኑ">update from Manager</span></li>
+            <li><strong data-en="Email:" data-am="ኢሜይል፦">Email:</strong> <span data-en="update from Manager" data-am="ከአስተዳዳሪው ያዘምኑ">update from Manager</span></li>
+            <li><strong data-en="Address:" data-am="አድራሻ፦">Address:</strong> <span data-en="update from Manager" data-am="ከአስተዳዳሪው ያዘምኑ">update from Manager</span></li>
+          </ul>
+        </div>
+        <div class="contact-card">
+          <h3 data-en="Social Media" data-am="ማህበራዊ ሚዲያ">Social Media</h3>
+          <a class="social-link" href="https://facebook.com/omokuraz" target="_blank" rel="noopener noreferrer">
+            <span class="facebook-mark" aria-hidden="true">f</span><span data-en="Follow us on Facebook" data-am="በፌስቡክ ይከተሉን">Follow us on Facebook</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" aria-label="Our commitment">
+      <div>
+        <h2 data-en="Growing children. Transforming communities." data-am="ልጆችን ማሳደግ። ማህበረሰቦችን መለወጥ።">Growing children. Transforming communities.</h2>
+        <p data-en="A generation equipped with knowledge, character and faith can make a lasting difference." data-am="በእውቀት፣ በባህሪና በእምነት የታነጸ ትውልድ ዘላቂ ለውጥ ማምጣት ይችላል።">A generation equipped with knowledge, character and faith can make a lasting difference.</p>
+      </div>
+      <a class="button primary" href="#contact" data-en="Connect with us" data-am="ያግኙን">Connect with us</a>
+    </section>
+
+    <aside class="preview-note">
+      <strong data-en="About this public preview:" data-am="ስለዚህ ይፋዊ ማሳያ፦">About this public preview:</strong>
+      <span data-en="This GitHub Pages site is a static showcase. It does not connect to the private XAMPP database or manager panel, and it omits uploaded photos unless they are approved for public use. The full PHP/MySQL website needs PHP-capable hosting to run online." data-am="ይህ የGitHub Pages ድረገጽ ቋሚ ማሳያ ነው። ከግል XAMPP ዳታቤዝ ወይም ከአስተዳዳሪ ፓነል ጋር አይገናኝም፤ ለይፋዊ አጠቃቀም ፈቃድ ካልተሰጣቸው የተጫኑ ፎቶዎችንም አያካትትም። ሙሉው የPHP/MySQL ድረገጽ በመስመር ላይ እንዲሰራ PHP የሚደግፍ ማስተናገጃ ያስፈልገዋል።">This GitHub Pages site is a static showcase. It does not connect to the private XAMPP database or manager panel, and it omits uploaded photos unless they are approved for public use. The full PHP/MySQL website needs PHP-capable hosting to run online.</span>
+    </aside>
   </main>
+
   <footer>
-    <div class="wrap footer-inner"><span>Omo Kuraz No.1 Topoch Children Center</span><a href="index.html#projects" data-en="Return to portfolio" data-am="ወደ ፖርትፎሊዮ ተመለስ">Return to portfolio</a></div>
+    <div class="wrap footer-inner">
+      <span data-en="Omo Kuraz No.1 Topoch Children Center · South Omo, Ethiopia" data-am="ኦሞ ኩራዝ ቁ-1 ጦፖች ሕፃናት ማዕከል · ደቡብ ኦሞ፣ ኢትዮጵያ">Omo Kuraz No.1 Topoch Children Center · South Omo, Ethiopia</span>
+      <a class="footer-link" href="index.html#projects" data-en="Return to portfolio" data-am="ወደ ፖርትፎሊዮ ተመለስ">Return to portfolio</a>
+      <a class="footer-link" href="#home" data-en="Back to top ↑" data-am="ወደ ላይ ተመለስ ↑">Back to top ↑</a>
+    </div>
   </footer>
+
   <script>
-    const languageToggle=document.getElementById('languageToggle');
-    let language='en';
-    languageToggle.addEventListener('click',()=>{
-      language=language==='en'?'am':'en';
-      document.documentElement.lang=language;
-      document.querySelectorAll('[data-en][data-am]').forEach(element=>{
-        element.textContent=element.dataset[language];
+    const languageToggle = document.getElementById('languageToggle');
+    const menuToggle = document.getElementById('menuToggle');
+    const siteNav = document.getElementById('siteNav');
+    const slides = Array.from(document.querySelectorAll('.hero-slide'));
+    const slideDots = Array.from(document.querySelectorAll('.slide-dot'));
+    const heroDescription = document.getElementById('heroDescription');
+    const slideDescriptions = [
+      {
+        en: 'And you made their children as great in number as the stars of heaven...',
+        am: 'ልጆቻቸውንም እንደ ሰማይ ከዋክብት አበዛሃቸው፤'
+      },
+      {
+        en: 'A place to grow, learn and serve.',
+        am: 'የማደግ፣ የመማርና የማገልገል ማዕከል።'
+      },
+      {
+        en: 'Children at the heart of community transformation.',
+        am: 'በማህበረሰብ ለውጥ ማዕከል ያሉ ልጆች።'
+      }
+    ];
+    let language = 'en';
+    let activeSlide = 0;
+    let slideTimer;
+
+    function setLanguage(nextLanguage) {
+      language = nextLanguage;
+      document.documentElement.lang = language;
+      document.title = language === 'en'
+        ? 'Omo Kuraz No.1 Topoch Children Center'
+        : 'ኦሞ ኩራዝ ቁ-1 ጦፖች ሕፃናት ማዕከል';
+      document.querySelectorAll('[data-en][data-am]').forEach((element) => {
+        element.textContent = element.dataset[language];
       });
-      languageToggle.textContent=language==='en'?'አማርኛ':'English';
-      languageToggle.setAttribute('aria-label',language==='en'?'Switch to Amharic':'Switch to English');
+      document.querySelectorAll('[data-en-aria-label][data-am-aria-label]').forEach((element) => {
+        element.setAttribute('aria-label', element.dataset[`${language}AriaLabel`]);
+      });
+      languageToggle.textContent = language === 'en' ? 'አማርኛ' : 'English';
+      languageToggle.setAttribute('aria-label', language === 'en' ? 'Switch to Amharic' : 'ወደ እንግሊዝኛ ቀይር');
+      heroDescription.textContent = slideDescriptions[activeSlide][language];
+    }
+
+    function showSlide(index) {
+      activeSlide = (index + slides.length) % slides.length;
+      slides.forEach((slide, slideIndex) => {
+        slide.classList.toggle('is-active', slideIndex === activeSlide);
+      });
+      slideDots.forEach((dot, dotIndex) => {
+        dot.setAttribute('aria-current', dotIndex === activeSlide ? 'true' : 'false');
+      });
+      heroDescription.textContent = slideDescriptions[activeSlide][language];
+    }
+
+    function stopSlideshow() {
+      window.clearInterval(slideTimer);
+    }
+
+    function startSlideshow() {
+      stopSlideshow();
+      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        slideTimer = window.setInterval(() => showSlide(activeSlide + 1), 6500);
+      }
+    }
+
+    languageToggle.addEventListener('click', () => setLanguage(language === 'en' ? 'am' : 'en'));
+    menuToggle.addEventListener('click', () => {
+      const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', String(!isExpanded));
+      menuToggle.setAttribute('aria-label', isExpanded
+        ? (language === 'en' ? 'Open navigation' : 'የዳሰሳ ምናሌን ይክፈቱ')
+        : (language === 'en' ? 'Close navigation' : 'የዳሰሳ ምናሌን ዝጋ'));
+      siteNav.classList.toggle('is-open', !isExpanded);
     });
+    siteNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        siteNav.classList.remove('is-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+        menuToggle.setAttribute('aria-label', language === 'en' ? 'Open navigation' : 'የዳሰሳ ምናሌን ይክፈቱ');
+      });
+    });
+    document.getElementById('previousSlide').addEventListener('click', () => {
+      showSlide(activeSlide - 1);
+      startSlideshow();
+    });
+    document.getElementById('nextSlide').addEventListener('click', () => {
+      showSlide(activeSlide + 1);
+      startSlideshow();
+    });
+    slideDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        showSlide(Number(dot.dataset.slide));
+        startSlideshow();
+      });
+    });
+    const hero = document.querySelector('.hero');
+    hero.addEventListener('pointerenter', stopSlideshow);
+    hero.addEventListener('pointerleave', startSlideshow);
+    hero.addEventListener('focusin', stopSlideshow);
+    hero.addEventListener('focusout', (event) => {
+      if (!hero.contains(event.relatedTarget)) startSlideshow();
+    });
+    startSlideshow();
   </script>
 </body>
 </html>
